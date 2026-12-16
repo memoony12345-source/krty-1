@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">كرتي</string>
+    <string name="app_name">كرتي بلس</string>
     <string name="accessibility_service_label">كرتي — التعبئة التلقائية لبوابات الواي فاي</string>
     <string name="accessibility_service_description">يقرأ حقول إدخال رقم الكرت في صفحات تسجيل دخول شبكات مايكروتك (Captive Portal) ويقوم بتعبئة رمز الكرت الممسوح والضغط على زر تسجيل الدخول تلقائياً.</string>
     <string name="notification_listener_label">كرتي — راصد إشعارات شبكات الواي فاي</string>
