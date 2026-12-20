@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <stroke android:width="4.0dp" android:color="@color/brand5_alpha_20" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="oval">
+                    <stroke android:width="1.0dp" android:color="@color/brand5" />
+                    <solid android:color="@color/black_alpha_44" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="false">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <stroke android:width="1.0dp" android:color="#ff9fa3a8" />
+                    <solid android:color="@color/black_alpha_44" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

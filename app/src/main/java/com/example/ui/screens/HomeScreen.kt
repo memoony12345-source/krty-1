@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.ContentCopy
@@ -131,6 +132,7 @@ private data class LiveNetworkSnapshot(
 @Composable
 fun HomeScreen(
     uiState: MainUiState,
+    onOpenScanWallet: () -> Unit = {},
     onRequestCameraPermission: () -> Unit,
     onRequestNotificationPermission: () -> Unit,
     onRequestAllPermissions: () -> Unit = onRequestCameraPermission,
@@ -147,6 +149,7 @@ fun HomeScreen(
     onOptimizeSignal: () -> Unit = {},
     onNavigateToHistory: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
+    onNavigateToWallet: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -297,6 +300,23 @@ fun HomeScreen(
                 }
             }
 
+            // [القسم 2.5 — محفظة الفحص المستقلة]
+            item {
+                Button(
+                    onClick = onOpenScanWallet,
+                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.AccountBalanceWallet, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "محفظة الفحص (فحص البوابة وتوليد الكروت)",
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
             // [القسم 3 — أدوات سريعة (Quick Tools Bar)]
             item {
                 AnimatedEntrance(delayMillis = 120) {
@@ -326,6 +346,7 @@ fun HomeScreen(
                                 else -> onStartOverlayScanner()
                             }
                         },
+                        onNavigateToWallet = onNavigateToWallet,
                         onNavigateToHistory = onNavigateToHistory,
                         onNavigateToSettings = onNavigateToSettings
                     )
@@ -627,6 +648,7 @@ private fun QuickToolsHorizontalBar(
     onToggleBubble: () -> Unit,
     onOpenPortalWithScanner: () -> Unit,
     onOpenOverlayScanner: () -> Unit,
+    onNavigateToWallet: () -> Unit,
     onNavigateToHistory: () -> Unit,
     onNavigateToSettings: () -> Unit
 ) {
@@ -669,6 +691,14 @@ private fun QuickToolsHorizontalBar(
                     accentColor = SoftEmeraldEnd,
                     testTag = "launch_overlay_scanner_button",
                     onClick = onOpenOverlayScanner
+                )
+
+                QuickToolCircleItem(
+                    label = "المحفظة 💳",
+                    icon = Icons.Default.AccountBalanceWallet,
+                    accentColor = EmeraldPrimary,
+                    testTag = "quick_tool_wallet",
+                    onClick = onNavigateToWallet
                 )
 
                 QuickToolCircleItem(

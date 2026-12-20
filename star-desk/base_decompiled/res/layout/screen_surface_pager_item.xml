@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/black" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ProgressBar android:id="@id/progress" android:visibility="visible" android:layout_width="32.0dp" android:layout_height="32.0dp" android:indeterminate="true" android:indeterminateDrawable="@drawable/loading_progress_rotate" android:indeterminateDuration="1000" android:indeterminateBehavior="repeat" app:layout_constraintBottom_toTopOf="@id/loadingTv" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_chainStyle="packed" />
+    <TextView android:textSize="14.0sp" android:textColor="@color/white" android:id="@id/loadingTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/loading" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/progress" />
+    <androidx.constraintlayout.widget.Group android:id="@id/loading" android:layout_width="wrap_content" android:layout_height="wrap_content" app:constraint_referenced_ids="progress,loadingTv" />
+</androidx.constraintlayout.widget.ConstraintLayout>

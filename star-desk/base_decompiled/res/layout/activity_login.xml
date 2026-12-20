@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/background" android:fitsSystemWindows="false" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.fragment.app.FragmentContainerView android:name="androidx.navigation.fragment.NavHostFragment" android:id="@id/navHostFragment" android:layout_width="match_parent" android:layout_height="match_parent" app:defaultNavHost="true" />
+    <TextView android:textColor="@android:color/holo_red_light" android:gravity="center" android:layout_gravity="end|top" android:id="@id/devBtn" android:visibility="gone" android:fitsSystemWindows="false" android:layout_width="wrap_content" android:layout_height="44.0dp" android:text="Test Options" android:paddingHorizontal="8.0dp" />
+</FrameLayout>

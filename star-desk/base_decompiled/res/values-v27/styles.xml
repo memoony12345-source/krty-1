@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BottomSheetDialog" parent="@style/Theme.Design.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:navigationBarDividerColor">@color/transparent</item>
+        <item name="bottomSheetStyle">@style/BottomSheetStyle</item>
+        <item name="enableEdgeToEdge">true</item>
+    </style>
+    <style name="Theme.Basic" parent="@style/Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:textViewStyle">@style/Widget.App.TextView</item>
+        <item name="android:statusBarColor">@color/status</item>
+        <item name="android:navigationBarColor">@color/navigation</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="colorOnPrimary">@color/white_alpha_88</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/secondary</item>
+    </style>
+</resources>

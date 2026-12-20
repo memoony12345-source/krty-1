@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_screen_menu" app:startDestination="@id/emptyFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.remote.provider.BaseFragment" android:id="@id/emptyFragment" />
+    <action android:id="@id/action_to_control_center" app:destination="@id/controlCenter" app:popUpTo="@id/emptyFragment" />
+    <action android:id="@id/action_to_empty" app:destination="@id/emptyFragment" app:popUpTo="@id/nav_screen_menu" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.ControlCenterFragment" android:id="@id/controlCenter" />
+    <action android:id="@id/action_to_peripherals" app:destination="@id/externalDevice" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_control_panel_input" app:destination="@id/controlPanelInput" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_edit_controls" app:destination="@id/controlPanelEditControls" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_gamepad" app:destination="@id/gamepadManager" app:popUpTo="@id/externalDevice" />
+    <action android:id="@id/action_to_microphone" app:destination="@id/microphoneFragment" />
+    <action android:id="@id/action_to_mouse" app:destination="@id/mouseManagerFragment" app:popUpTo="@id/externalDevice" />
+    <action android:id="@id/action_to_keyboard" app:destination="@id/keyboardManagerFragment" app:popUpTo="@id/externalDevice" />
+    <action android:id="@id/action_to_screen_selector" app:destination="@id/selector" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_remote_display_settings" app:destination="@id/remoteDisplaySettings" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_windows_shortcuts" app:destination="@id/windowsShortcut" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_safety_settings" app:destination="@id/safetySettings" app:popUpTo="@id/controlCenter" />
+    <action android:id="@id/action_to_more_toolbar_settings" app:destination="@id/moreSettings" app:popUpTo="@id/controlCenter" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.NetworkStatusFragment" android:id="@id/networkStatus" />
+    <fragment android:label="PeripheralsFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.ExternalDeviceFragment" android:id="@id/externalDevice" />
+    <fragment android:label="ControlPanelInputFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.ControlPanelInputFragment" android:id="@id/controlPanelInput" />
+    <fragment android:label="ControlPanelEditControlsFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.ControlPanelEditControlsFragment" android:id="@id/controlPanelEditControls" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.GamepadManagerFragment" android:id="@id/gamepadManager" />
+    <fragment android:label="KeyboardManagerFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.KeyboardManagerFragment" android:id="@id/keyboardManagerFragment" />
+    <fragment android:label="MicrophoneFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.MicrophoneFragment" android:id="@id/microphoneFragment" />
+    <fragment android:label="MouseManagerFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.MouseManagerFragment" android:id="@id/mouseManagerFragment" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.RemoteDisplaySettingsFragment" android:id="@id/remoteDisplaySettings" />
+    <action android:id="@id/action_to_resolution_selector" app:destination="@id/selector" app:popUpTo="@id/remoteDisplaySettings" />
+    <action android:id="@id/action_to_scale_selector" app:destination="@id/selector" app:popUpTo="@id/remoteDisplaySettings" />
+    <action android:id="@id/action_to_orientation_selector" app:destination="@id/selector" app:popUpTo="@id/remoteDisplaySettings" />
+    <action android:id="@id/action_to_float_window_settings" app:destination="@id/floatWindowSettings" app:popUpTo="@id/remoteDisplaySettings" />
+    <fragment android:label="FloatWindowSettingsFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.FloatWindowSettingsFragment" android:id="@id/floatWindowSettings" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.WindowsShortcutsFragment" android:id="@id/windowsShortcut" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.SafetySettingsFragment" android:id="@id/safetySettings" />
+    <action android:id="@id/action_to_privacy_screen" app:destination="@id/privacyScreenFragment" app:popUpTo="@id/safetySettings" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.MoreToolbarSettingsFragment" android:id="@id/moreSettings" />
+    <action android:id="@id/action_to_network" app:destination="@id/networkStatus" app:popUpTo="@id/moreSettings" />
+    <action android:id="@id/action_to_advanced_options" app:destination="@id/advancedOptionsFragment" app:popUpTo="@id/moreSettings" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.ToolbarSelectorFragment" android:id="@id/selector" />
+    <fragment android:label="VKOtherSettingFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.VKOtherSettingFragment" android:id="@id/VKOtherSettingFragment" />
+    <fragment android:name="com.remote.app.ui.fragment.screen.toolbar.DebugMenuFragment" android:id="@id/DebugFragment" />
+    <action android:id="@id/action_to_vk_other" app:destination="@id/VKOtherSettingFragment" app:popUpTo="@id/controlPanelEditControls" />
+    <action android:id="@id/action_to_auto_hide_toolbar" app:destination="@id/selector" app:popUpTo="@id/moreSettings" />
+    <action android:id="@id/action_to_debug" app:destination="@id/DebugFragment" app:popUpTo="@id/controlCenter" />
+    <fragment android:label="AdvancedOptionsFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.AdvancedOptionsFragment" android:id="@id/advancedOptionsFragment" />
+    <fragment android:label="PrivacyScreenFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.PrivacyScreenFragment" android:id="@id/privacyScreenFragment" />
+</navigation>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@color/bg100" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7.0dp" android:layout_marginEnd="6.0dp">
+        <TextView android:id="@id/singleKeyTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/single_key" android:paddingStart="4.0dp" android:paddingEnd="12.0dp" android:layout_marginEnd="10.0dp" app:drawableStartCompat="@drawable/ic_add_24_normal" style="@style/VKTitleTvStyle" />
+        <TextView android:id="@id/combinedKeyTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/combined_key" android:paddingStart="4.0dp" android:paddingEnd="12.0dp" app:drawableStartCompat="@drawable/ic_add_24_normal" style="@style/VKTitleTvStyle" />
+    </LinearLayout>
+    <ImageView android:id="@id/lineIv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:src="@drawable/vk_guide_line" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/vk_guide_title" />
+    <TextView android:id="@id/nextTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:minWidth="90.0dp" android:text="@string/known" style="@style/Button.M40.2" />
+</LinearLayout>

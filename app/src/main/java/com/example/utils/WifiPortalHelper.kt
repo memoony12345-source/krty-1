@@ -148,6 +148,113 @@ object WifiPortalHelper {
         }
     }
 
+    /**
+     * Installs a lightweight DOM observer that pushes structured snapshots through the
+     * [com.example.web.PortalJsBridge] `@JavascriptInterface` immediately after a submit/click or
+     * DOM mutation, so the native side can react without waiting for a full page reload.
+     */
+    fun buildBridgeObserverScript(): String {
+        return """
+            (function() {
+                try {
+                    if (window.__kartiBridgeObserverInstalled) {
+                        if (typeof window.__kartiBridgeSnapshot === 'function') {
+                            window.__kartiBridgeSnapshot('observer_ping');
+                        }
+                        return 'already_installed';
+                    }
+                    window.__kartiBridgeObserverInstalled = true;
+
+                    var balanceWords = [
+                        'الرصيد', 'الوقت المتبقي', 'المتبقي', 'الصلاحية', 'تسجيل الخروج',
+                        'status', 'uptime', 'time left', 'bytes', 'remaining', 'logout', 'welcome'
+                    ];
+                    var errorWords = [
+                        'غير صحيح', 'خاطئ', 'خطأ', 'منتهي', 'انتهى', 'انتهت', 'نفد', 'نفذ',
+                        'لا يوجد رصيد', 'مستنفد', 'مستخدم', 'محظور', 'موقوف',
+                        'invalid', 'expired', 'wrong', 'failed', 'not found', 'simultaneous'
+                    ];
+
+                    function snapshot(kind) {
+                        try {
+                            var bridge = window.KartiBridge;
+                            if (!bridge || typeof bridge.onPortalSnapshot !== 'function') return;
+                            var bodyText = (document.body && document.body.innerText) ? document.body.innerText : '';
+                            var lower = bodyText.toLowerCase();
+                            var hasLoginInput = false;
+                            var inputs = document.querySelectorAll('input');
+                            for (var i = 0; i < inputs.length; i++) {
+                                var el = inputs[i];
+                                var t = (el.type || 'text').toLowerCase();
+                                if (t === 'hidden' || t === 'submit' || t === 'button' || t === 'checkbox' || t === 'radio') continue;
+                                var style = window.getComputedStyle(el);
+                                var rect = el.getBoundingClientRect();
+                                if (style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0) {
+                                    hasLoginInput = true;
+                                    break;
+                                }
+                            }
+                            var hasBalance = balanceWords.some(function(w) { return lower.indexOf(w) !== -1; });
+                            var hasError = errorWords.some(function(w) { return lower.indexOf(w) !== -1; });
+                            var cleanBody = bodyText.replace(/\s+/g, ' ').trim().slice(0, 1000);
+                            bridge.onPortalSnapshot(JSON.stringify({
+                                kind: kind,
+                                url: String(window.location.href || ''),
+                                hasLoginInput: hasLoginInput,
+                                hasBalanceKeywords: hasBalance,
+                                hasErrorKeywords: hasError,
+                                bodySnippet: cleanBody
+                            }));
+                        } catch (e) {}
+                    }
+                    window.__kartiBridgeSnapshot = snapshot;
+
+                    var scheduled = false;
+                    function scheduleAfterInteraction() {
+                        if (scheduled) return;
+                        scheduled = true;
+                        setTimeout(function() { snapshot('submitted'); }, 220);
+                        setTimeout(function() { snapshot('dom_changed'); }, 750);
+                        setTimeout(function() { snapshot('dom_changed'); }, 1600);
+                        setTimeout(function() {
+                            scheduled = false;
+                            snapshot('dom_changed');
+                        }, 3000);
+                    }
+
+                    document.addEventListener('submit', function() { scheduleAfterInteraction(); }, true);
+                    document.addEventListener('click', function(ev) {
+                        var target = ev.target;
+                        if (!target) return;
+                        var tag = (target.tagName || '').toUpperCase();
+                        var type = (target.type || '').toLowerCase();
+                        if (tag === 'BUTTON' || tag === 'A' || type === 'submit' || type === 'button') {
+                            scheduleAfterInteraction();
+                        }
+                    }, true);
+
+                    try {
+                        var observer = new MutationObserver(function() {
+                            if (!scheduled) return;
+                            clearTimeout(window.__kartiBridgeMutationTimer);
+                            window.__kartiBridgeMutationTimer = setTimeout(function() {
+                                snapshot('dom_changed');
+                            }, 300);
+                        });
+                        if (document.documentElement) {
+                            observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+                        }
+                    } catch (e) {}
+
+                    setTimeout(function() { snapshot('page_ready'); }, 260);
+                    return 'installed';
+                } catch (e) {
+                    return 'error';
+                }
+            })();
+        """.trimIndent()
+    }
+
     fun escapeJsString(value: String): String {
         val sb = StringBuilder(value.length + 8)
         for (ch in value) {

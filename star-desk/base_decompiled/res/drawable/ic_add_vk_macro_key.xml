@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="28.0dp" android:width="29.0dp" android:viewportWidth="29.0" android:viewportHeight="28.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#4b4b51" android:pathData="M14.75,0L14.75,0A14,14 0,0 1,28.75 14L28.75,14A14,14 0,0 1,14.75 28L14.75,28A14,14 0,0 1,0.75 14L0.75,14A14,14 0,0 1,14.75 0z" />
+    <group>
+        <clip-path android:pathData="M4.75,4h20v20h-20z" />
+        <path android:fillColor="#00000000" android:pathData="M21.75,14m-2.25,0a2.25,2.25 0,1 1,4.5 0a2.25,2.25 0,1 1,-4.5 0" android:strokeColor="#ffffff" android:strokeWidth="1.5" />
+        <path android:fillColor="#00000000" android:pathData="M7.75,14m-2.25,0a2.25,2.25 0,1 1,4.5 0a2.25,2.25 0,1 1,-4.5 0" android:strokeColor="#ffffff" android:strokeWidth="1.5" />
+        <path android:fillColor="#00000000" android:pathData="M12.75,14H16.75" android:strokeColor="#ffffff" android:strokeWidth="1.5" android:strokeLineCap="round" />
+        <path android:fillColor="#00000000" android:pathData="M15.25,12L16.75,14L15.25,16" android:strokeColor="#ffffff" android:strokeWidth="1.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

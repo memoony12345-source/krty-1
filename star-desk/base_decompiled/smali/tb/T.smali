@@ -1,0 +1,54 @@
+.class public final Ltb/T;
+.super Lnd/j;
+.source "SourceFile"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function2;
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;Lld/a;)Lld/a;
+    .locals 1
+
+    new-instance p1, Ltb/T;
+
+    const/4 v0, 0x2
+
+    invoke-direct {p1, v0, p2}, Lnd/j;-><init>(ILld/a;)V
+
+    return-object p1
+.end method
+
+.method public final invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, LLd/C;
+
+    check-cast p2, Lld/a;
+
+    invoke-virtual {p0, p1, p2}, Ltb/T;->create(Ljava/lang/Object;Lld/a;)Lld/a;
+
+    move-result-object p1
+
+    check-cast p1, Ltb/T;
+
+    sget-object p2, Lkotlin/Unit;->a:Lkotlin/Unit;
+
+    invoke-virtual {p1, p2}, Ltb/T;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    sget-object v0, Lmd/a;->d:Lmd/a;
+
+    invoke-static {p1}, Lq6/a;->D(Ljava/lang/Object;)V
+
+    sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;
+
+    return-object p1
+.end method

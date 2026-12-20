@@ -52,6 +52,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.NetworkCheck
@@ -742,6 +743,14 @@ class OverlayBubbleService :
                                     networkName = displayedSsid,
                                     matchedLastCard = matchedProviderCard,
                                     onScanCard = { launchScannerFromBubble() },
+                                    onWalletAuto = {
+                                        dismissQuickMenuOverlay()
+                                        CardDispatchCoordinator.openInAppPortal(
+                                            context = this@OverlayBubbleService,
+                                            autoStartScanner = false,
+                                            walletAuto = true
+                                        )
+                                    },
                                     onOpenLastCard = { card -> selectedCardState.value = card },
                                     onOptimizeSignal = { startSignalOptimizationFromBubble() },
                                     onHideBubble = {
@@ -981,6 +990,7 @@ private fun BubbleQuickMenuContent(
     networkName: String,
     matchedLastCard: LastProviderCard?,
     onScanCard: () -> Unit,
+    onWalletAuto: () -> Unit,
     onOpenLastCard: (LastProviderCard) -> Unit,
     onOptimizeSignal: () -> Unit,
     onHideBubble: () -> Unit,
@@ -1095,6 +1105,25 @@ private fun BubbleQuickMenuContent(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("مسح كرت الآن 📷", fontWeight = FontWeight.Bold)
+                }
+
+                // 1b. Auto-login using wallet cards in order
+                FilledTonalButton(
+                    onClick = onWalletAuto,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("bubble_menu_wallet_auto"),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AccountBalanceWallet,
+                        contentDescription = null,
+                        tint = CyanSecondary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("دخول تلقائي من المحفظة 💳", fontWeight = FontWeight.Bold)
                 }
 
                 // 2. Last Card for This Network Provider (Smart Provider Grouping)

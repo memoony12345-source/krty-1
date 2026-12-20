@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/constrainLayout" android:background="@drawable/bg_gesture_shortcut_bar" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/first_item" android:background="@drawable/bg_gesture_shortcut_item" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <androidx.constraintlayout.widget.Group android:id="@id/first_land_divider" android:layout_width="wrap_content" android:layout_height="match_parent" app:constraint_referenced_ids="first_land_bottom,first_land_right" />
+        <View android:id="@id/first_land_bottom" android:background="@drawable/bg_gesture_shortcut_land_divider" android:layout_width="match_parent" android:layout_height="1.5dp" android:layout_marginEnd="1.5dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+        <View android:id="@id/first_land_right" android:background="@drawable/bg_gesture_shortcut_land_top_divider" android:layout_width="1.5dp" android:layout_height="match_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/second_item" android:background="@drawable/bg_gesture_shortcut_item" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <androidx.constraintlayout.widget.Group android:id="@id/second_land_divider" android:layout_width="wrap_content" android:layout_height="match_parent" app:constraint_referenced_ids="second_land_bottom,second_land_right" />
+        <View android:id="@id/second_land_bottom" android:background="@drawable/bg_gesture_shortcut_land_divider" android:layout_width="match_parent" android:layout_height="1.5dp" android:layout_marginEnd="1.5dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+        <View android:id="@id/second_land_right" android:background="@color/white_alpha_15" android:layout_width="1.5dp" android:layout_height="match_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/third_item" android:background="@drawable/bg_gesture_shortcut_item" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <androidx.constraintlayout.widget.Group android:id="@id/third_land_divider" android:layout_width="wrap_content" android:layout_height="wrap_content" app:constraint_referenced_ids="third_land_right" />
+        <View android:id="@id/third_land_right" android:background="@drawable/bg_gesture_shortcut_land_bottom_divider" android:layout_width="1.5dp" android:layout_height="match_parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/backIv" android:background="@drawable/bg_ripple_no_mask" android:padding="6.0dp" android:focusable="true" android:clickable="true" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_arrow_left_12_white" android:scaleType="centerInside" app:layout_constraintBottom_toBottomOf="@id/titleTv" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/titleTv" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/titleTv" android:layout_width="match_parent" android:layout_height="36.0dp" android:paddingVertical="9.0dp" />
+    <View android:id="@id/topDivider" android:background="@color/toolbar_item_area_header_line" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="1.0px" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleTv" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.fragment.app.FragmentContainerView android:name="androidx.navigation.fragment.NavHostFragment" android:id="@id/widgetLayout" android:layout_width="match_parent" android:layout_height="0.0dp" app:defaultNavHost="true" app:layout_constraintBottom_toTopOf="@id/toolbar_container" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:navGraph="@navigation/nav_screen_menu" />
+    <com.remote.app.ui.view.ScrollGestureFrameLayout android:id="@id/toolbar_container" android:focusable="true" android:focusableInTouchMode="true" android:visibility="invisible" android:descendantFocusability="beforeDescendants" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <com.remote.app.ui.view.ScreenMenuToolbar android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <View android:id="@id/switch_screen_indicator" android:background="@drawable/toolbar_switch_screen_indicator" android:visibility="invisible" android:layout_width="40.0dp" android:layout_height="100.0dp" />
+    </com.remote.app.ui.view.ScrollGestureFrameLayout>
+    <com.remote.app.ui.view.ToolbarFloatingButton android:id="@id/floating" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

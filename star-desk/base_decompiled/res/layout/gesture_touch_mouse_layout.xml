@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.remote.widget.view.DragFrameLayout android:id="@id/drag_container" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.remote.app.ui.view.ScrollBallRollerView android:id="@id/scrollLayout" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="24.0dp" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/clickLayout" android:visibility="invisible" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/mouseIv" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_mouse_pointer" app:layout_constraintBottom_toBottomOf="@id/closeIv" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/closeIv" />
+            <ImageView android:id="@id/closeIv" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_mouse_close" app:layout_constraintStart_toEndOf="@id/rightBtn" app:layout_constraintTop_toTopOf="parent" />
+            <ImageView android:id="@id/leftBtn" android:layout_width="55.0dp" android:layout_height="70.0dp" android:src="@drawable/ic_mouse_left_selector" app:layout_constraintStart_toStartOf="@id/bottomBtn" app:layout_constraintTop_toTopOf="@id/mouseIv" />
+            <ImageView android:id="@id/rightBtn" android:layout_width="55.0dp" android:layout_height="70.0dp" android:src="@drawable/ic_mouse_right_selector" app:layout_constraintEnd_toEndOf="@id/bottomBtn" app:layout_constraintTop_toTopOf="@id/leftBtn" />
+            <ImageView android:id="@id/scrollBtn" android:layout_width="28.0dp" android:layout_height="36.0dp" android:layout_marginTop="11.0dp" android:src="@drawable/ic_mouse_scroll_selector" app:layout_constraintEnd_toEndOf="@id/rightBtn" app:layout_constraintStart_toStartOf="@id/leftBtn" app:layout_constraintTop_toTopOf="@id/leftBtn" />
+            <ImageView android:id="@id/bottomBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_mouse_bottom_selector" android:translationY="-2.0dp" app:layout_constraintStart_toEndOf="@id/mouseIv" app:layout_constraintTop_toBottomOf="@id/leftBtn" />
+            <ImageView android:id="@id/middleBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:src="@drawable/ic_mouse_wheel_selector" app:layout_constraintEnd_toEndOf="@id/rightBtn" app:layout_constraintStart_toStartOf="@id/leftBtn" app:layout_constraintTop_toBottomOf="@id/scrollBtn" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView android:id="@id/thumbMouse" android:padding="2.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_mouse_init" />
+    </com.remote.widget.view.DragFrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,129 @@
+.class public final Ly6/d;
+.super Lk6/h;
+.source "SourceFile"
+
+
+# instance fields
+.field public final A:Landroid/os/Bundle;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Landroid/os/Looper;Lu/M;Lj6/o;Lj6/o;)V
+    .locals 7
+
+    const/16 v3, 0xd4
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lk6/h;-><init>(Landroid/content/Context;Landroid/os/Looper;ILu/M;Li6/j;Li6/k;)V
+
+    new-instance p1, Landroid/os/Bundle;
+
+    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
+
+    iput-object p1, v0, Ly6/d;->A:Landroid/os/Bundle;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()I
+    .locals 1
+
+    const v0, 0x1110e58
+
+    return v0
+.end method
+
+.method public final d(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .locals 3
+
+    if-nez p1, :cond_0
+
+    const/4 p1, 0x0
+
+    return-object p1
+
+    :cond_0
+    const-string v0, "com.google.android.gms.auth.api.identity.internal.ISignInService"
+
+    invoke-interface {p1, v0}, Landroid/os/IBinder;->queryLocalInterface(Ljava/lang/String;)Landroid/os/IInterface;
+
+    move-result-object v1
+
+    instance-of v2, v1, Ly6/l;
+
+    if-eqz v2, :cond_1
+
+    check-cast v1, Ly6/l;
+
+    return-object v1
+
+    :cond_1
+    new-instance v1, Ly6/l;
+
+    const/4 v2, 0x3
+
+    invoke-direct {v1, p1, v0, v2}, LA6/a;-><init>(Landroid/os/IBinder;Ljava/lang/String;I)V
+
+    return-object v1
+.end method
+
+.method public final h()[Lh6/d;
+    .locals 1
+
+    sget-object v0, Ly6/e;->c:[Lh6/d;
+
+    return-object v0
+.end method
+
+.method public final j()Landroid/os/Bundle;
+    .locals 1
+
+    iget-object v0, p0, Ly6/d;->A:Landroid/os/Bundle;
+
+    return-object v0
+.end method
+
+.method public final n()Ljava/lang/String;
+    .locals 1
+
+    const-string v0, "com.google.android.gms.auth.api.identity.internal.ISignInService"
+
+    return-object v0
+.end method
+
+.method public final o()Ljava/lang/String;
+    .locals 1
+
+    const-string v0, "com.google.android.gms.auth.api.identity.service.signin.START"
+
+    return-object v0
+.end method
+
+.method public final p()Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public final s()Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    return v0
+.end method

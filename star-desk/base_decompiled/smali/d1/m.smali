@@ -1,0 +1,33 @@
+.class public abstract Ld1/m;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# direct methods
+.method public static final a()Ld1/j;
+    .locals 2
+
+    new-instance v0, Ld1/j;
+
+    new-instance v1, Landroid/graphics/Path;
+
+    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
+
+    invoke-direct {v0, v1}, Ld1/j;-><init>(Landroid/graphics/Path;)V
+
+    return-object v0
+.end method
+
+.method public static final b(Ljava/lang/String;)V
+    .locals 1
+    .param p0    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    new-instance v0, Ljava/lang/IllegalStateException;
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method

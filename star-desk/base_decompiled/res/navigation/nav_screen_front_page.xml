@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_screen_front_page.xml" app:startDestination="@id/emptyFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.remote.provider.BaseFragment" android:id="@id/emptyFragment" />
+    <fragment android:label="PrivacyScreenSettingFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.PrivacyScreenSettingFragment" android:id="@id/privacyScreenSettingFragment" />
+    <fragment android:label="PrivacyScreensaverPreviewFragment" android:name="com.remote.app.ui.fragment.screen.toolbar.PrivacyScreensaverPreviewFragment" android:id="@id/privacyScreensaverPreviewFragment" />
+    <action android:id="@id/action_to_privacy_screen_setting" app:destination="@id/privacyScreenSettingFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/nav_default_pop_exit_anim" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+    <action android:id="@id/action_to_privacy_screensaver_preview" app:destination="@id/privacyScreensaverPreviewFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/none" app:popEnterAnim="@anim/none" app:popExitAnim="@anim/slide_out_right" />
+</navigation>

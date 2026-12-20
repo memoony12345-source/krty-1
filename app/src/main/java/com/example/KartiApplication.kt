@@ -7,6 +7,7 @@ import android.content.Context
 import com.example.data.local.AppDatabase
 import com.example.data.local.CardHistoryRepository
 import com.example.data.local.SettingsDataStore
+import com.example.data.local.WalletStore
 import com.example.service.PortalNetworkMonitor
 import com.example.session.LoginAttemptManager
 import com.example.session.NetworkSessionRepository
@@ -28,6 +29,7 @@ class KartiApplication : Application() {
         CardHistoryRepository(database.cardHistoryDao())
     }
     val settingsDataStore: SettingsDataStore by lazy { SettingsDataStore(this) }
+    val walletStore: WalletStore by lazy { WalletStore(this) }
     val networkSessionRepository: NetworkSessionRepository by lazy {
         NetworkSessionRepository()
     }
@@ -94,10 +96,20 @@ class KartiApplication : Application() {
             setShowBadge(false)
         }
 
+        val activeSessionChannel = NotificationChannel(
+            CHANNEL_ACTIVE_SESSION,
+            "جلسة الإنترنت النشطة",
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = "إشعار مستمر يعرض الكرت النشط والرصيد المتبقي طوال الجلسة"
+            setShowBadge(false)
+        }
+
         manager.createNotificationChannel(bubbleChannel)
         manager.createNotificationChannel(scannerChannel)
         manager.createNotificationChannel(portalAlertChannel)
         manager.createNotificationChannel(bridgeChannel)
+        manager.createNotificationChannel(activeSessionChannel)
     }
 
     companion object {
@@ -105,6 +117,7 @@ class KartiApplication : Application() {
         const val CHANNEL_SCANNER = "karti_scanner_channel"
         const val CHANNEL_PORTAL_ALERT = "karti_portal_alert_channel"
         const val CHANNEL_BRIDGE = "karti_super_bridge_channel"
+        const val CHANNEL_ACTIVE_SESSION = "karti_active_session_channel"
 
         fun fromOrNull(context: Context?): KartiApplication? {
             return (context?.applicationContext as? KartiApplication)

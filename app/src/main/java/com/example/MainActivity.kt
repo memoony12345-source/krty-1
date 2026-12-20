@@ -36,9 +36,11 @@ import com.example.service.SilentLoginState
 import com.example.ui.components.KartiGradientBackground
 import com.example.ui.components.SilentLoginStatusPill
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
@@ -76,12 +78,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.scanwallet.ui.PortalScanWalletScreen
 import com.example.ui.MainViewModel
 import com.example.ui.components.SignalOptimizerModal
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.InAppScannerScreen
 import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.WalletScreen
 import com.example.ui.theme.DeepNavySurface
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GlassBorder
@@ -93,9 +97,11 @@ import com.example.utils.PermissionHelper
 import com.example.utils.SignalOptimizerUiState
 
 const val ROUTE_HOME = "home"
+const val ROUTE_WALLET = "wallet"
 const val ROUTE_HISTORY = "history"
 const val ROUTE_SETTINGS = "settings"
 const val ROUTE_SCANNER = "scanner"
+const val ROUTE_SCAN_WALLET = "scan_wallet"
 
 private data class NavTabItem(
     val route: String,
@@ -320,6 +326,7 @@ fun KartiAppRoot(
 
     val tabs = listOf(
         NavTabItem(ROUTE_HOME, "الرئيسية", Icons.Filled.Home, Icons.Outlined.Home, "nav_home"),
+        NavTabItem(ROUTE_WALLET, "المحفظة", Icons.Filled.AccountBalanceWallet, Icons.Outlined.AccountBalanceWallet, "nav_wallet"),
         NavTabItem(ROUTE_HISTORY, "السجل", Icons.Filled.History, Icons.Outlined.History, "nav_history"),
         NavTabItem(ROUTE_SETTINGS, "الإعدادات", Icons.Filled.Settings, Icons.Outlined.Settings, "nav_settings")
     )
@@ -351,6 +358,7 @@ fun KartiAppRoot(
                             title = {
                                 Text(
                                     text = when (currentRoute) {
+                                        ROUTE_WALLET -> "محفظة الكروت"
                                         ROUTE_HISTORY -> "سجل الكروت الممسوحة"
                                         ROUTE_SETTINGS -> "الإعدادات"
                                         else -> "كرتي"
@@ -453,6 +461,7 @@ fun KartiAppRoot(
                     composable(ROUTE_HOME) {
                         HomeScreen(
                             uiState = uiState,
+                            onOpenScanWallet = { navController.navigate(ROUTE_SCAN_WALLET) },
                             onRequestCameraPermission = {
                                 cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                             },
@@ -505,7 +514,26 @@ fun KartiAppRoot(
                             onOpenCaptivePortal = { viewModel.openCaptivePortal() },
                             onOptimizeSignal = triggerSignalOptimizer,
                             onNavigateToHistory = { navigateToTab(ROUTE_HISTORY) },
-                            onNavigateToSettings = { navigateToTab(ROUTE_SETTINGS) }
+                            onNavigateToSettings = { navigateToTab(ROUTE_SETTINGS) },
+                            onNavigateToWallet = { navigateToTab(ROUTE_WALLET) }
+                        )
+                    }
+
+                    composable(ROUTE_WALLET) {
+                        WalletScreen(
+                            cards = uiState.walletCards,
+                            networkBalances = uiState.walletNetworkBalances,
+                            walletAutoState = uiState.walletAutoState,
+                            currentNetwork = uiState.detectedNetwork,
+                            onAddCards = { input, label -> viewModel.addWalletCards(input, label) },
+                            onRemoveCard = { id -> viewModel.removeWalletCard(id) },
+                            onResetCard = { id -> viewModel.resetWalletCardStatus(id) },
+                            onResetAllStatuses = { viewModel.resetAllWalletCardStatuses() },
+                            onClearAll = { viewModel.clearWalletCards() },
+                            onStartAutoLogin = {
+                                viewModel.openCaptivePortalWithWallet()
+                            },
+                            onDismissAutoState = { viewModel.clearWalletAutoState() }
                         )
                     }
 
@@ -528,6 +556,12 @@ fun KartiAppRoot(
                             onAutoClickChange = viewModel::setAutoClick,
                             onSaveHistoryChange = viewModel::setSaveHistory,
                             onFloatingBubbleChange = viewModel::setFloatingBubbleEnabled
+                        )
+                    }
+
+                    composable(ROUTE_SCAN_WALLET) {
+                        PortalScanWalletScreen(
+                            onBack = { navController.popBackStack() }
                         )
                     }
 

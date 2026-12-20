@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/scrollBar" android:layout_width="110.0dp" android:layout_height="110.0dp" android:src="@drawable/ic_mouse_scroll_layout" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <ImageView android:id="@id/scrollBall" android:layout_width="30.0dp" android:layout_height="30.0dp" android:src="@drawable/ic_mouse_scroll_view" app:layout_constraintBottom_toBottomOf="@id/scrollBar" app:layout_constraintEnd_toEndOf="@id/scrollBar" app:layout_constraintStart_toStartOf="@id/scrollBar" app:layout_constraintTop_toTopOf="@id/scrollBar" />
+</merge>

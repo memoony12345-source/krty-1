@@ -1,0 +1,124 @@
+{
+    "keyRowList": [
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 143,
+                    "displayName": "Num",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 154,
+                    "displayName": "/",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 155,
+                    "displayName": "*",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 0.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 151,
+                    "displayName": "7",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 152,
+                    "displayName": "8",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 153,
+                    "displayName": "9",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 148,
+                    "displayName": "4",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 149,
+                    "displayName": "5",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 150,
+                    "displayName": "6",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 145,
+                    "displayName": "1",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 146,
+                    "displayName": "2",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 147,
+                    "displayName": "3",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 144,
+                    "displayName": "0",
+                    "startMargin": 0.0,
+                    "width": 2.166666666667
+                },
+                {
+                    "keyCode": 158,
+                    "displayName": ".",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        }
+    ],
+    "standardParam": {
+        "standardKeyWidth": 36.0,
+        "standardKeyHeight": 30.0,
+        "standardStartMargin": 6.0,
+        "standardTopMargin": 6.0
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="64.0dp" android:width="64.0dp" android:viewportWidth="64.0" android:viewportHeight="64.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <group>
+        <clip-path android:pathData="M32,0L32,0A32,32 0,0 1,64 32L64,32A32,32 0,0 1,32 64L32,64A32,32 0,0 1,0 32L0,32A32,32 0,0 1,32 0z" />
+        <path android:fillColor="@drawable/$ic_placeholder_avatar__0" android:pathData="M32,0L32,0A32,32 0,0 1,64 32L64,32A32,32 0,0 1,32 64L32,64A32,32 0,0 1,0 32L0,32A32,32 0,0 1,32 0z" />
+        <path android:fillColor="#ffffff" android:pathData="M32,9L32,9A12,12 0,0 1,44 21L44,27A12,12 0,0 1,32 39L32,39A12,12 0,0 1,20 27L20,21A12,12 0,0 1,32 9z" />
+        <path android:fillColor="#ffffff" android:pathData="M32,94m-50,0a50,50 0,1 1,100 0a50,50 0,1 1,-100 0" />
+    </group>
+    <path android:fillColor="#00000000" android:pathData="M32,0.15L32,0.15A31.85,31.85 0,0 1,63.85 32L63.85,32A31.85,31.85 0,0 1,32 63.85L32,63.85A31.85,31.85 0,0 1,0.15 32L0.15,32A31.85,31.85 0,0 1,32 0.15z" android:strokeColor="#000000" android:strokeWidth="0.3" android:strokeAlpha="0.1" />
+</vector>

@@ -5,6 +5,8 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Message
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -105,17 +107,23 @@ import com.example.data.local.KartiSettings
 import com.example.data.local.LastCardByProviderStore
 import com.example.data.local.PortalSaveVerificationInput
 import com.example.data.local.SaveLastCardOutcome
+import com.example.data.local.WalletCard
+import com.example.data.local.WalletTrialPolicy
 import com.example.ocr.OcrAnalyzer
 import com.example.ocr.OcrScanState
+import com.example.service.ActiveSessionNotificationHelper
 import com.example.service.CardDispatchCoordinator
 import com.example.service.OcrLiveStatusBanner
 import com.example.service.OverlayBubbleService
 import com.example.service.PortalSuccessNotificationHelper
 import com.example.service.SilentLoginAttemptShadowBridge
 import com.example.service.SilentPortalLoginService
+import com.example.service.WalletAutoState
+import com.example.session.LoginFailureReason
 import com.example.session.LoginMode
 import com.example.session.LoginVerificationEvidence
 import com.example.session.NetworkIdentityNormalizer
+import com.example.session.PortalErrorClassifier
 import com.example.session.diagnostics.LastCardDiagnosticStore
 import com.example.session.diagnostics.LastCardIdentitySource
 import com.example.session.diagnostics.LastCardSaveRejectedReason
@@ -133,6 +141,7 @@ import com.example.ui.theme.KartiTheme
 import com.example.ui.theme.MidnightBg
 import com.example.utils.PermissionHelper
 import com.example.utils.WifiPortalHelper
+import com.example.web.PortalJsBridge
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -147,6 +156,8 @@ class PortalBrowserActivity : ComponentActivity() {
     private var networkNameState by mutableStateOf("")
     private var autoSubmitOnLockState by mutableStateOf(false)
     private var forceAutoClickState by mutableStateOf(false)
+    private var walletAutoState by mutableStateOf(false)
+    private var launchNonceState by mutableStateOf(0L)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -168,6 +179,8 @@ class PortalBrowserActivity : ComponentActivity() {
                     initialPrefillCode = prefillCodeState,
                     initialAutoSubmitOnLock = autoSubmitOnLockState,
                     initialForceAutoClick = forceAutoClickState,
+                    initialWalletAuto = walletAutoState,
+                    launchNonce = launchNonceState,
                     networkName = networkNameState,
                     settings = settings,
                     onConsumeScannerTrigger = { autoStartScannerState = false },
@@ -205,6 +218,8 @@ class PortalBrowserActivity : ComponentActivity() {
         autoStartScannerState = intent?.getBooleanExtra(EXTRA_AUTO_START_SCANNER, false) == true
         autoSubmitOnLockState = intent?.getBooleanExtra(EXTRA_AUTO_SUBMIT_ON_LOCK, false) == true
         forceAutoClickState = intent?.getBooleanExtra(EXTRA_FORCE_AUTO_CLICK, false) == true
+        walletAutoState = intent?.getBooleanExtra(EXTRA_WALLET_AUTO, false) == true
+        launchNonceState += 1L
         prefillCodeState = intent?.getStringExtra(EXTRA_PREFILL_CODE)?.takeIf { it.isNotBlank() }
         val extraNet = intent?.getStringExtra(EXTRA_NETWORK_NAME).orEmpty()
         networkNameState = extraNet.ifBlank { CardDispatchCoordinator.detectedNetworkName.value }
@@ -232,6 +247,7 @@ class PortalBrowserActivity : ComponentActivity() {
         const val EXTRA_NETWORK_NAME = "extra_network_name"
         const val EXTRA_AUTO_SUBMIT_ON_LOCK = "extra_auto_submit_on_lock"
         const val EXTRA_FORCE_AUTO_CLICK = "extra_force_auto_click"
+        const val EXTRA_WALLET_AUTO = "extra_wallet_auto"
 
         private val BLOCKED_EXTERNAL_HOST_SUFFIXES = listOf(
             "gstatic.com",
@@ -524,6 +540,12 @@ class PortalBrowserActivity : ComponentActivity() {
                     networkName = safeSsid,
                     cardCode = cleanCode
                 )
+                app?.walletStore?.saveNetworkBalance(
+                    networkName = safeSsid,
+                    balanceText = extractionResult.balanceText,
+                    timeLeftText = extractionResult.timeLeftText,
+                    cardCode = cleanCode
+                )
                 PortalSuccessNotificationHelper.postSuccessNotification(
                     context = appContext,
                     title = if (alreadyAuthenticated) {
@@ -538,6 +560,17 @@ class PortalBrowserActivity : ComponentActivity() {
                     source = PortalSuccessNotificationHelper.NotificationSource.PREVIEW,
                     alreadyAuthenticated = alreadyAuthenticated,
                     notificationPoster = notificationPoster
+                )
+            }
+
+            if (notificationPoster == null) {
+                ActiveSessionNotificationHelper.post(
+                    context = appContext,
+                    networkName = safeSsid,
+                    cardCode = cleanCode,
+                    balanceText = extractionResult.balanceText,
+                    timeLeftText = extractionResult.timeLeftText,
+                    alreadyAuthenticated = alreadyAuthenticated
                 )
             }
 
@@ -720,13 +753,15 @@ class PortalBrowserActivity : ComponentActivity() {
     }
 }
 
-@SuppressLint("SetJavaScriptEnabled")
+@SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
 @Composable
 private fun PortalBrowserScreen(
     initialShowScanner: Boolean,
     initialPrefillCode: String?,
     initialAutoSubmitOnLock: Boolean,
     initialForceAutoClick: Boolean,
+    initialWalletAuto: Boolean = false,
+    launchNonce: Long = 0L,
     networkName: String,
     settings: KartiSettings,
     onConsumeScannerTrigger: () -> Unit,
@@ -773,6 +808,15 @@ private fun PortalBrowserScreen(
     var previewShadowHandle by remember { mutableStateOf<SilentLoginAttemptShadowBridge.ShadowAttemptHandle?>(null) }
     var reportedPreviewTerminalSeq by remember { mutableIntStateOf(0) }
 
+    // Wallet auto-login trial state (tries eligible cards one by one until one succeeds).
+    var walletAutoMode by remember { mutableStateOf(initialWalletAuto) }
+    var walletRunStarted by remember { mutableStateOf(false) }
+    var walletRunActive by remember { mutableStateOf(false) }
+    var walletTriedCardIds by remember { mutableStateOf(emptySet<String>()) }
+    var walletActiveCardId by remember { mutableStateOf<String?>(null) }
+    var walletAdvanceAfterReload by remember { mutableStateOf(false) }
+    var injectionInFlight by remember { mutableStateOf(false) }
+
     var hasCameraPermission by remember {
         mutableStateOf(PermissionHelper.isCameraGranted(context))
     }
@@ -783,6 +827,26 @@ private fun PortalBrowserScreen(
         hasCameraPermission = granted
         if (!granted) {
             Toast.makeText(context, "يمكنك اختيار صورة الكرت من المعرض أو منح صلاحية الكاميرا", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    LaunchedEffect(launchNonce, initialWalletAuto) {
+        if (initialWalletAuto) {
+            walletAutoMode = true
+            walletRunStarted = false
+            walletRunActive = false
+            walletTriedCardIds = emptySet()
+            walletActiveCardId = null
+            walletAdvanceAfterReload = false
+            pendingInjectionCode = null
+            portalErrorDetected = false
+            isOnBalancePage = false
+            isAlreadyAuthenticatedSession = false
+            balancePromptDismissed = false
+            hasSubmittedCode = false
+            submittedCardCode = null
+            lastSubmittedCode = null
+            statusBannerText = null
         }
     }
 
@@ -824,7 +888,200 @@ private fun PortalBrowserScreen(
                     cancelReason = "preview_closed"
                 )
             }
+            if (walletRunActive || CardDispatchCoordinator.walletAutoState.value is WalletAutoState.Running) {
+                CardDispatchCoordinator.updateWalletAutoState(WalletAutoState.Stopped)
+            }
         }
+    }
+
+    fun walletStoreOrNull() = KartiApplication.fromOrNull(context.applicationContext)?.walletStore
+
+    fun walletNetworkName(): String =
+        networkName.ifBlank { CardDispatchCoordinator.detectedNetworkName.value }
+
+    fun finishWalletRun(state: WalletAutoState) {
+        walletRunActive = false
+        walletActiveCardId = null
+        walletAdvanceAfterReload = false
+        CardDispatchCoordinator.updateWalletAutoState(state)
+    }
+
+    fun requestNextWalletCard(): Boolean {
+        val store = walletStoreOrNull() ?: return false
+        val cards = store.cardsSnapshot()
+        val eligible = WalletTrialPolicy.eligibleCards(cards)
+        val next = WalletTrialPolicy.nextCard(cards, walletTriedCardIds)
+        val effectiveNetwork = walletNetworkName()
+        if (next == null) {
+            walletRunStarted = true
+            val triedCount = walletTriedCardIds.size
+            val message = when {
+                cards.isEmpty() ->
+                    "المحفظة فارغة — أضف أرقام الكروت من شاشة المحفظة أولاً"
+                eligible.isEmpty() ->
+                    "لا توجد كروت صالحة في المحفظة — أضف كروتاً جديدة أو أعد تعيين حالة الكروت"
+                else ->
+                    "تم تجربة جميع كروت المحفظة ($triedCount) ولم ينجح أي كرت"
+            }
+            pendingInjectionCode = null
+            portalErrorDetected = true
+            isOnBalancePage = false
+            statusBannerText = message
+            finishWalletRun(WalletAutoState.Exhausted(effectiveNetwork, triedCount, message))
+            return false
+        }
+
+        walletRunStarted = true
+        walletRunActive = true
+        walletAdvanceAfterReload = false
+        walletTriedCardIds = walletTriedCardIds + next.id
+        walletActiveCardId = next.id
+        pendingInjectionCode = next.code
+        lastUnsubmittedScannedCode = next.code
+        forceAutoClick = true
+        autoSubmitOnLock = false
+        injectionAttempts = 0
+        injectionInFlight = false
+        portalErrorDetected = false
+        isOnBalancePage = false
+        isAlreadyAuthenticatedSession = false
+        balancePromptDismissed = false
+        savedSuccessForCurrentSubmission = false
+        hasRecordedBalanceForSubmission = false
+        lastRecordedUnavailableSignature = ""
+        lastRecordedAlreadyAuthSignature = ""
+        hasSubmittedCode = false
+        submittedCardCode = null
+        submittedNetworkName = ""
+        submittedProviderKey = ""
+        submittedIdentitySource = LastCardIdentitySource.NONE
+        lastSubmittedCode = null
+        showScannerOverlay = false
+
+        val attemptNumber = walletTriedCardIds.size
+        val masked = LastCardByProviderStore.maskCardCode(next.code)
+        statusBannerText = "المحاولة $attemptNumber من ${eligible.size}: إدخال الكرت $masked من المحفظة..."
+        store.markAttemptStarted(next.id, effectiveNetwork)
+        CardDispatchCoordinator.updateWalletAutoState(
+            WalletAutoState.Running(
+                networkName = effectiveNetwork,
+                cardId = next.id,
+                maskedCardCode = masked,
+                attemptNumber = attemptNumber,
+                eligibleCount = eligible.size,
+                phaseText = "جاري إدخال الكرت $masked والضغط على زر الدخول..."
+            )
+        )
+        return true
+    }
+
+    fun stopWalletWithError(message: String) {
+        val effectiveNetwork = walletNetworkName()
+        pendingInjectionCode = null
+        portalErrorDetected = true
+        statusBannerText = message
+        finishWalletRun(WalletAutoState.Error(effectiveNetwork, message))
+    }
+
+    fun handleWalletCardFailure(
+        rawPortalMessage: String,
+        fallbackBannerMessage: String,
+        explicitReason: LoginFailureReason = LoginFailureReason.UNKNOWN
+    ) {
+        if (!walletRunActive) return
+        val activeId = walletActiveCardId ?: return
+        val store = walletStoreOrNull() ?: return
+        val effectiveNetwork = walletNetworkName()
+        val activeCard = store.cardsSnapshot().firstOrNull { it.id == activeId }
+        val masked = activeCard?.let { LastCardByProviderStore.maskCardCode(it.code) } ?: ""
+        val record = store.markCardFailure(
+            cardId = activeId,
+            rawMessage = rawPortalMessage,
+            explicitReason = explicitReason,
+            networkName = effectiveNetwork,
+            fallbackUserMessage = fallbackBannerMessage
+        )
+        val reasonText = record?.sanitizedRawMessage
+            ?.takeIf { it.isNotBlank() }
+            ?: fallbackBannerMessage.ifBlank { "لم يتم قبول الكرت" }
+        val permanent = record?.permanentlyDisabled == true
+        val statusLabel = record?.status?.arabicLabel
+        val cardsAfterFailure = store.cardsSnapshot()
+        val remainingEligible = WalletTrialPolicy.eligibleCards(cardsAfterFailure)
+        val next = WalletTrialPolicy.nextCard(cardsAfterFailure, walletTriedCardIds)
+
+        if (next == null) {
+            val triedCount = walletTriedCardIds.size
+            val prefix = if (permanent && masked.isNotBlank()) {
+                "رفضت البوابة الكرت $masked (${statusLabel ?: "غير صالح"}): $reasonText"
+            } else if (masked.isNotBlank()) {
+                "لم يؤكد الكرت $masked الدخول: $reasonText"
+            } else {
+                "لم ينجح الكرت: $reasonText"
+            }
+            val message = "$prefix — لا توجد كروت أخرى صالحة في المحفظة"
+            portalErrorDetected = true
+            statusBannerText = message
+            finishWalletRun(WalletAutoState.Exhausted(effectiveNetwork, triedCount, message))
+            return
+        }
+
+        val prefix = if (permanent && masked.isNotBlank()) {
+            "رفضت البوابة الكرت $masked (${statusLabel ?: "غير صالح"}): $reasonText"
+        } else if (masked.isNotBlank()) {
+            "لم يؤكد الكرت $masked الدخول: $reasonText"
+        } else {
+            "لم ينجح الكرت: $reasonText"
+        }
+        portalErrorDetected = false
+        statusBannerText = "$prefix — جاري تجربة الكرت التالي من المحفظة..."
+        walletActiveCardId = null
+        walletAdvanceAfterReload = true
+        CardDispatchCoordinator.updateWalletAutoState(
+            WalletAutoState.Running(
+                networkName = effectiveNetwork,
+                attemptNumber = walletTriedCardIds.size,
+                eligibleCount = remainingEligible.size,
+                phaseText = "تجربة الكرت التالي من المحفظة..."
+            )
+        )
+
+        // Reload the login page before the next attempt so an old error message cannot be
+        // mistaken for the response of the next voucher.
+        coroutineScope.launch {
+            delay(650L)
+            if (!walletRunActive || !walletAdvanceAfterReload) return@launch
+            val targetUrl = initialLoginUrl?.takeIf { it.isNotBlank() } ?: startGatewayUrl
+            isPageLoading = true
+            portalErrorDetected = false
+            webViewRef?.loadUrl(targetUrl)
+        }
+    }
+
+    fun markWalletCardSuccess(
+        cardId: String,
+        cardCode: String,
+        balanceText: String,
+        timeLeftText: String,
+        effectiveNetwork: String
+    ) {
+        val store = walletStoreOrNull() ?: return
+        val masked = LastCardByProviderStore.maskCardCode(cardCode)
+        store.markCardSuccess(cardId, effectiveNetwork)
+        store.saveNetworkBalance(
+            networkName = effectiveNetwork,
+            balanceText = balanceText,
+            timeLeftText = timeLeftText,
+            cardCode = cardCode
+        )
+        finishWalletRun(
+            WalletAutoState.Success(
+                networkName = effectiveNetwork,
+                maskedCardCode = masked,
+                balanceText = balanceText,
+                timeLeftText = timeLeftText
+            )
+        )
     }
 
     fun evaluatePortalState(view: WebView?, isFinalBalanceRetry: Boolean = false) {
@@ -962,6 +1219,14 @@ private fun PortalBrowserScreen(
                         portalHostEvidence = NetworkIdentityNormalizer.extractPortalHostForEvidence(pageUrl),
                         reason = statusBannerText.orEmpty()
                     )
+                    if (walletRunActive) {
+                        handleWalletCardFailure(
+                            rawPortalMessage = extractedError
+                                .ifBlank { alertMsg }
+                                .ifBlank { bodySnippet.take(300) },
+                            fallbackBannerMessage = statusBannerText.orEmpty()
+                        )
+                    }
                     return@evaluateJavascript
                 }
 
@@ -977,6 +1242,16 @@ private fun PortalBrowserScreen(
                             alreadyAuthenticated = true
                         )
                         statusBannerText = alreadyBanner
+                        if (walletAutoMode && !walletRunActive) {
+                            walletRunStarted = true
+                            CardDispatchCoordinator.updateWalletAutoState(
+                                WalletAutoState.AlreadyAuthenticated(
+                                    networkName = submittedNetworkName.ifBlank { walletNetworkName() },
+                                    balanceText = observation.balanceText,
+                                    timeLeftText = observation.timeLeftText
+                                )
+                            )
+                        }
 
                         val alreadyAuthSig = "${pageUrl}_${lastUnsubmittedScannedCode.orEmpty()}"
                         if (lastRecordedAlreadyAuthSignature != alreadyAuthSig) {
@@ -1073,6 +1348,22 @@ private fun PortalBrowserScreen(
                         }
                     }
 
+                    if (walletRunActive) {
+                        val activeWalletId = walletActiveCardId
+                        val walletCode = confirmedCode ?: lastSubmittedCode.orEmpty()
+                        if (activeWalletId != null && walletCode.isNotBlank()) {
+                            markWalletCardSuccess(
+                                cardId = activeWalletId,
+                                cardCode = walletCode,
+                                balanceText = observation.balanceText,
+                                timeLeftText = observation.timeLeftText,
+                                effectiveNetwork = submittedNetworkName
+                                    .ifBlank { walletNetworkName() }
+                                    .ifBlank { networkName }
+                            )
+                        }
+                    }
+
                     val balanceBanner = PortalBrowserActivity.buildPreviewBalanceBannerText(
                         balanceText = observation.balanceText,
                         timeLeftText = observation.timeLeftText
@@ -1136,6 +1427,16 @@ private fun PortalBrowserScreen(
                         portalHostEvidence = NetworkIdentityNormalizer.extractPortalHostForEvidence(pageUrl),
                         reason = decision.reasonMessage.ifBlank { decision.rejectedReason.name }
                     )
+                } else if (!hasSubmittedCode && walletAutoMode && !walletRunStarted &&
+                    !observation.isConfirmedLoginSuccess
+                ) {
+                    val looksLikeLoginPage = json.optBoolean("hasLoginInput", false) ||
+                        json.optBoolean("hasVisibleLoginForm", false) ||
+                        json.optBoolean("hasLoginButton", false) ||
+                        json.optBoolean("hasLoginPrompt", false)
+                    if (looksLikeLoginPage) {
+                        requestNextWalletCard()
+                    }
                 }
             }
         }
@@ -1144,7 +1445,7 @@ private fun PortalBrowserScreen(
     fun tryInjectPendingCode(view: WebView?) {
         val code = pendingInjectionCode ?: return
         val wv = view ?: return
-        if (injectionAttempts >= 3) return
+        if (injectionInFlight || injectionAttempts >= 3) return
         val liveUrl = wv.url?.takeIf { it.isNotBlank() } ?: currentUrl
         if (!PortalBrowserActivity.isSafePortalHostForJs(liveUrl, trustedPortalHost, startGatewayUrl)) {
             return
@@ -1152,17 +1453,28 @@ private fun PortalBrowserScreen(
 
         if (!forceAutoClick && !settings.autoFillEnabled) {
             pendingInjectionCode = null
-            CardDispatchCoordinator.copyToClipboard(context, code, showToast = false)
-            statusBannerText = "التعبئة التلقائية متوقفة — تم نسخ الكود ($code)"
+            if (walletRunActive) {
+                walletStoreOrNull()?.markCardNotSubmitted(
+                    cardId = walletActiveCardId.orEmpty(),
+                    message = "التعبئة التلقائية متوقفة — فعّل خيار التعبئة التلقائية أولاً",
+                    networkName = walletNetworkName()
+                )
+                stopWalletWithError("التعبئة التلقائية متوقفة — فعّل خيار التعبئة التلقائية من الإعدادات")
+            } else {
+                CardDispatchCoordinator.copyToClipboard(context, code, showToast = false)
+                statusBannerText = "التعبئة التلقائية متوقفة — تم نسخ الكود ($code)"
+            }
             return
         }
 
         injectionAttempts++
+        injectionInFlight = true
         val script = WifiPortalHelper.buildAutoFillAndSubmitScript(
             code = code,
             autoClick = forceAutoClick || settings.autoClickEnabled
         )
         wv.evaluateJavascript(script) { raw ->
+            injectionInFlight = false
             val cleaned = raw?.trim()?.let {
                 if (it.startsWith("\"") && it.endsWith("\"")) {
                     runCatching { JSONObject("{\"v\":$it}").getString("v") }.getOrDefault(it)
@@ -1184,6 +1496,8 @@ private fun PortalBrowserScreen(
                 if (submitted) {
                     lastUnsubmittedScannedCode = null
                     submissionAttemptSeq++
+                    val walletAttemptCardId = walletActiveCardId
+                    val walletAttemptSeq = submissionAttemptSeq
                     val identity = LastCardByProviderStore.resolveLastCardIdentity(
                         context = context.applicationContext,
                         networkName,
@@ -1204,13 +1518,35 @@ private fun PortalBrowserScreen(
                         fixedProviderKey = identity.providerKey,
                         portalUrlOrHost = liveUrl
                     )
-                    statusBannerText = "تم إدخال الكود ($code) والضغط على زر الدخول..."
+                    statusBannerText = if (walletRunActive) {
+                        "تم إدخال الكرت ${LastCardByProviderStore.maskCardCode(code)} من المحفظة والضغط على زر الدخول..."
+                    } else {
+                        "تم إدخال الكود ($code) والضغط على زر الدخول..."
+                    }
                     coroutineScope.launch {
                         delay(650L)
                         evaluatePortalState(wv)
                         delay(800L)
                         if (!isOnBalancePage && !portalErrorDetected) {
                             evaluatePortalState(wv)
+                        }
+                    }
+                    if (walletRunActive && walletAttemptCardId != null) {
+                        coroutineScope.launch {
+                            delay(4_200L)
+                            if (walletRunActive &&
+                                walletActiveCardId == walletAttemptCardId &&
+                                submissionAttemptSeq == walletAttemptSeq &&
+                                hasSubmittedCode &&
+                                !isOnBalancePage &&
+                                !portalErrorDetected
+                            ) {
+                                handleWalletCardFailure(
+                                    rawPortalMessage = "انتهت مهلة انتظار استجابة البوابة للكرت",
+                                    fallbackBannerMessage = "لم تظهر استجابة للكرت — جاري تجربة الكرت التالي",
+                                    explicitReason = LoginFailureReason.TIMEOUT
+                                )
+                            }
                         }
                     }
                 } else {
@@ -1221,11 +1557,29 @@ private fun PortalBrowserScreen(
                     hasSubmittedCode = false
                     statusBannerText = "تم تعبئة الكود ($code) — اضغط دخول من الصفحة"
                 }
+            } else if (injectionAttempts < 3 && pendingInjectionCode == code) {
+                coroutineScope.launch {
+                    delay(450L)
+                    if (pendingInjectionCode == code && !isPageLoading) {
+                        tryInjectPendingCode(wv)
+                    }
+                }
             } else if (!isPageLoading && injectionAttempts >= 3) {
                 pendingInjectionCode = null
-                CardDispatchCoordinator.copyToClipboard(context, code, showToast = false)
-                statusBannerText = "لم يُعثر على حقل الإدخال تلقائياً — تم نسخ الكود ($code)"
-                evaluatePortalState(wv)
+                if (walletRunActive) {
+                    walletActiveCardId?.let { activeId ->
+                        walletStoreOrNull()?.markCardNotSubmitted(
+                            cardId = activeId,
+                            message = "لم يتم العثور على حقل إدخال الكرت في صفحة البوابة",
+                            networkName = walletNetworkName()
+                        )
+                    }
+                    stopWalletWithError("لم يتم العثور على حقل إدخال الكرت في صفحة البوابة — لم يتم تجربة باقي الكروت")
+                } else {
+                    CardDispatchCoordinator.copyToClipboard(context, code, showToast = false)
+                    statusBannerText = "لم يُعثر على حقل الإدخال تلقائياً — تم نسخ الكود ($code)"
+                    evaluatePortalState(wv)
+                }
             }
         }
     }
@@ -1419,6 +1773,31 @@ private fun PortalBrowserScreen(
                     factory = { ctx ->
                         WebView(ctx).apply {
                             WifiPortalHelper.configurePortalWebView(this)
+                            // Fast post-submit DOM feedback bridge. It only accepts a JSON string and
+                            // is never trusted for navigation; host safety is re-checked natively.
+                            addJavascriptInterface(
+                                PortalJsBridge { snapshot ->
+                                    Handler(Looper.getMainLooper()).post {
+                                        val liveWv = webViewRef ?: return@post
+                                        val liveUrl = liveWv.url?.takeIf { it.isNotBlank() } ?: currentUrl
+                                        if (!PortalBrowserActivity.isSafePortalHostForJs(
+                                                liveUrl,
+                                                trustedPortalHost,
+                                                startGatewayUrl
+                                            )
+                                        ) {
+                                            return@post
+                                        }
+                                        if ((snapshot.kind == "submitted" || snapshot.kind == "dom_changed") &&
+                                            hasSubmittedCode &&
+                                            !isOnBalancePage
+                                        ) {
+                                            evaluatePortalState(liveWv)
+                                        }
+                                    }
+                                },
+                                PortalJsBridge.JS_NAME
+                            )
                             webChromeClient = object : WebChromeClient() {
                                 override fun onProgressChanged(view: WebView?, newProgress: Int) {
                                     loadProgress = newProgress
@@ -1504,6 +1883,16 @@ private fun PortalBrowserScreen(
                                             startGatewayUrl
                                         )
                                     ) {
+                                        if (walletAdvanceAfterReload && walletRunActive) {
+                                            walletAdvanceAfterReload = false
+                                            injectionAttempts = 0
+                                            injectionInFlight = false
+                                            requestNextWalletCard()
+                                        }
+                                        view?.evaluateJavascript(
+                                            WifiPortalHelper.buildBridgeObserverScript(),
+                                            null
+                                        )
                                         if (pendingInjectionCode != null) {
                                             tryInjectPendingCode(view)
                                         }

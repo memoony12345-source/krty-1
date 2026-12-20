@@ -1504,6 +1504,12 @@ class SilentPortalLoginService :
                     networkName = confirmedSsid,
                     cardCode = fixedCode
                 )
+                app?.walletStore?.saveNetworkBalance(
+                    networkName = confirmedSsid,
+                    balanceText = officialBalance,
+                    timeLeftText = officialTimeLeft,
+                    cardCode = fixedCode
+                )
             }
 
             PortalSuccessNotificationHelper.postSuccessNotification(
@@ -1514,6 +1520,13 @@ class SilentPortalLoginService :
                 networkName = confirmedSsid,
                 cardCode = fixedCode,
                 source = PortalSuccessNotificationHelper.NotificationSource.SILENT
+            )
+            ActiveSessionNotificationHelper.post(
+                context = this@SilentPortalLoginService,
+                networkName = confirmedSsid,
+                cardCode = fixedCode,
+                balanceText = officialBalance,
+                timeLeftText = officialTimeLeft
             )
 
             val vibrate = app?.settingsDataStore?.settingsFlow?.first()?.vibrationEnabled ?: true
@@ -1677,6 +1690,12 @@ class SilentPortalLoginService :
                     networkName = resolvedSsid,
                     cardCode = ""
                 )
+                app?.walletStore?.saveNetworkBalance(
+                    networkName = resolvedSsid,
+                    balanceText = officialBalance,
+                    timeLeftText = officialTimeLeft,
+                    cardCode = ""
+                )
             }
 
             PortalSuccessNotificationHelper.postSuccessNotification(
@@ -1687,6 +1706,14 @@ class SilentPortalLoginService :
                 networkName = resolvedSsid,
                 cardCode = "",
                 source = PortalSuccessNotificationHelper.NotificationSource.SILENT,
+                alreadyAuthenticated = true
+            )
+            ActiveSessionNotificationHelper.post(
+                context = this@SilentPortalLoginService,
+                networkName = resolvedSsid,
+                cardCode = "",
+                balanceText = officialBalance,
+                timeLeftText = officialTimeLeft,
                 alreadyAuthenticated = true
             )
 

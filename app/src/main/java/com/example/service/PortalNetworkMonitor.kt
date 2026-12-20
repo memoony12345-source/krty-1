@@ -31,6 +31,7 @@ object PortalNetworkMonitor {
     private const val KEY_BUBBLE_ENABLED = "floating_bubble_enabled"
     private const val BURST_DEDUPE_MS = 900L
     private const val USER_DISMISS_COOLDOWN_MS = 45_000L
+    private const val ACTIVE_PROBE_THROTTLE_MS = 12_000L
 
     private val isRegistered = AtomicBoolean(false)
     private var monitorThread: HandlerThread? = null
@@ -51,6 +52,12 @@ object PortalNetworkMonitor {
 
     @Volatile
     private var dismissedNetworkName: String = ""
+
+    @Volatile
+    private var lastProbeNetworkHandle: Long = -1L
+
+    @Volatile
+    private var lastProbeTimestampMs: Long = 0L
 
     @Volatile
     private var dismissedNetworkHandle: Long = -1L
@@ -148,6 +155,7 @@ object PortalNetworkMonitor {
                             lastPortalNetworkId = -1L
                             clearUserDismissalLock()
                         }
+                        ActiveSessionNotificationHelper.cancel(appContext)
                         NetworkSessionShadowBridge.onNetworkLost(appContext, network)
                     }
                 }
@@ -171,6 +179,7 @@ object PortalNetworkMonitor {
                             lastPortalNetworkId = -1L
                             clearUserDismissalLock()
                         }
+                        ActiveSessionNotificationHelper.cancel(appContext)
                         NetworkSessionShadowBridge.onNetworkLost(appContext, network)
                     }
                 }
@@ -219,12 +228,30 @@ object PortalNetworkMonitor {
         if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return
 
         try {
-            val isCaptivePortal = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)
+            val isCaptivePortalCapability =
+                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)
             val isValidated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-            if (!isCaptivePortal || isValidated) {
-                if (isValidated && lastPortalNetworkId == network.networkHandle) {
+            if (isValidated) {
+                if (lastPortalNetworkId == network.networkHandle) {
                     lastPortalNetworkId = -1L
                 }
+                return
+            }
+
+            // Active fallback probe: some MikroTik gateways don't set the OS captive-portal flag.
+            val now = System.currentTimeMillis()
+            val netHandle = network.networkHandle
+            val shouldActivelyProbe = !isCaptivePortalCapability &&
+                (lastProbeNetworkHandle != netHandle || (now - lastProbeTimestampMs) >= ACTIVE_PROBE_THROTTLE_MS)
+            val activelyDetectedPortal = if (shouldActivelyProbe) {
+                lastProbeNetworkHandle = netHandle
+                lastProbeTimestampMs = now
+                CaptivePortalProbe.probe(network).isCaptivePortal
+            } else {
+                false
+            }
+            val isCaptivePortal = isCaptivePortalCapability || activelyDetectedPortal
+            if (!isCaptivePortal) {
                 return
             }
 
@@ -237,8 +264,6 @@ object PortalNetworkMonitor {
                 CardDispatchCoordinator.updateDetectedNetwork(appContext, passiveSsid)
             }
 
-            val now = System.currentTimeMillis()
-            val netHandle = network.networkHandle
             val isSameOrUnsetPortalNetwork =
                 (lastPortalNetworkId == netHandle) ||
                 (lastPortalNetworkId == -1L) ||

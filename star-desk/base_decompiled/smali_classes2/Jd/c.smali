@@ -1,0 +1,186 @@
+.class public final LJd/c;
+.super LJd/a;
+.source "SourceFile"
+
+
+# instance fields
+.field public final synthetic v:I
+
+.field public final w:Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>(II[Ljava/lang/Object;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput v0, p0, LJd/c;->v:I
+
+    const-string v0, "buffer"
+
+    invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const/4 v0, 0x0
+
+    .line 1
+    invoke-direct {p0, p1, p2, v0}, LJd/a;-><init>(III)V
+
+    .line 2
+    iput-object p3, p0, LJd/c;->w:Ljava/lang/Object;
+
+    return-void
+.end method
+
+.method public constructor <init>(ILjava/lang/Object;)V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    iput v0, p0, LJd/c;->v:I
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    .line 3
+    invoke-direct {p0, p1, v0, v1}, LJd/a;-><init>(III)V
+
+    iput-object p2, p0, LJd/c;->w:Ljava/lang/Object;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final next()Ljava/lang/Object;
+    .locals 2
+
+    iget v0, p0, LJd/c;->v:I
+
+    packed-switch v0, :pswitch_data_0
+
+    invoke-virtual {p0}, LJd/a;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget v0, p0, LJd/a;->e:I
+
+    add-int/lit8 v0, v0, 0x1
+
+    iput v0, p0, LJd/a;->e:I
+
+    iget-object v0, p0, LJd/c;->w:Ljava/lang/Object;
+
+    return-object v0
+
+    :cond_0
+    new-instance v0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {v0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw v0
+
+    :pswitch_0
+    invoke-virtual {p0}, LJd/a;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget v0, p0, LJd/a;->e:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    iput v1, p0, LJd/a;->e:I
+
+    iget-object v1, p0, LJd/c;->w:Ljava/lang/Object;
+
+    check-cast v1, [Ljava/lang/Object;
+
+    aget-object v0, v1, v0
+
+    return-object v0
+
+    :cond_1
+    new-instance v0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {v0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw v0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final previous()Ljava/lang/Object;
+    .locals 2
+
+    iget v0, p0, LJd/c;->v:I
+
+    packed-switch v0, :pswitch_data_0
+
+    invoke-virtual {p0}, LJd/a;->hasPrevious()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget v0, p0, LJd/a;->e:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    iput v0, p0, LJd/a;->e:I
+
+    iget-object v0, p0, LJd/c;->w:Ljava/lang/Object;
+
+    return-object v0
+
+    :cond_0
+    new-instance v0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {v0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw v0
+
+    :pswitch_0
+    invoke-virtual {p0}, LJd/a;->hasPrevious()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget v0, p0, LJd/a;->e:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    iput v0, p0, LJd/a;->e:I
+
+    iget-object v1, p0, LJd/c;->w:Ljava/lang/Object;
+
+    check-cast v1, [Ljava/lang/Object;
+
+    aget-object v0, v1, v0
+
+    return-object v0
+
+    :cond_1
+    new-instance v0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {v0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw v0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method

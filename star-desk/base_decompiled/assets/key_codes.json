@@ -1,0 +1,390 @@
+[
+  {
+    "name": "A",
+    "code": 29
+  },
+  {
+    "name": "B",
+    "code": 30
+  },
+  {
+    "name": "C",
+    "code": 31
+  },
+  {
+    "name": "D",
+    "code": 32
+  },
+  {
+    "name": "E",
+    "code": 33
+  },
+  {
+    "name": "F",
+    "code": 34
+  },
+  {
+    "name": "G",
+    "code": 35
+  },
+  {
+    "name": "H",
+    "code": 36
+  },
+  {
+    "name": "I",
+    "code": 37
+  },
+  {
+    "name": "J",
+    "code": 38
+  },
+  {
+    "name": "K",
+    "code": 39
+  },
+  {
+    "name": "L",
+    "code": 40
+  },
+  {
+    "name": "M",
+    "code": 41
+  },
+  {
+    "name": "N",
+    "code": 42
+  },
+  {
+    "name": "O",
+    "code": 43
+  },
+  {
+    "name": "P",
+    "code": 44
+  },
+  {
+    "name": "Q",
+    "code": 45
+  },
+  {
+    "name": "R",
+    "code": 46
+  },
+  {
+    "name": "S",
+    "code": 47
+  },
+  {
+    "name": "T",
+    "code": 48
+  },
+  {
+    "name": "U",
+    "code": 49
+  },
+  {
+    "name": "V",
+    "code": 50
+  },
+  {
+    "name": "W",
+    "code": 51
+  },
+  {
+    "name": "X",
+    "code": 52
+  },
+  {
+    "name": "Y",
+    "code": 53
+  },
+  {
+    "name": "Z",
+    "code": 54
+  },
+  {
+    "name": "0",
+    "code": 7
+  },
+  {
+    "name": "1",
+    "code": 8
+  },
+  {
+    "name": "2",
+    "code": 9
+  },
+  {
+    "name": "3",
+    "code": 10
+  },
+  {
+    "name": "4",
+    "code": 11
+  },
+  {
+    "name": "5",
+    "code": 12
+  },
+  {
+    "name": "6",
+    "code": 13
+  },
+  {
+    "name": "7",
+    "code": 14
+  },
+  {
+    "name": "8",
+    "code": 15
+  },
+  {
+    "name": "9",
+    "code": 16
+  },
+  {
+    "name": "F1",
+    "code": 131
+  },
+  {
+    "name": "F2",
+    "code": 132
+  },
+  {
+    "name": "F3",
+    "code": 133
+  },
+  {
+    "name": "F4",
+    "code": 134
+  },
+  {
+    "name": "F5",
+    "code": 135
+  },
+  {
+    "name": "F6",
+    "code": 136
+  },
+  {
+    "name": "F7",
+    "code": 137
+  },
+  {
+    "name": "F8",
+    "code": 138
+  },
+  {
+    "name": "F9",
+    "code": 139
+  },
+  {
+    "name": "F10",
+    "code": 140
+  },
+  {
+    "name": "F11",
+    "code": 141
+  },
+  {
+    "name": "F12",
+    "code": 142
+  },
+  {
+    "name": "Esc",
+    "code": 111
+  },
+  {
+    "name": "Tab",
+    "code": 61
+  },
+  {
+    "name": "Space",
+    "code": 62
+  },
+  {
+    "name": "Enter",
+    "code": 66
+  },
+  {
+    "name": "Back",
+    "code": 67
+  },
+  {
+    "name": "Ins",
+    "code": 124
+  },
+  {
+    "name": "Del",
+    "code": 112
+  },
+  {
+    "name": "Home",
+    "code": 122
+  },
+  {
+    "name": "End",
+    "code": 123
+  },
+  {
+    "name": "PgUp",
+    "code": 92
+  },
+  {
+    "name": "PgDn",
+    "code": 93
+  },
+  {
+    "name": "ScrLK",
+    "code": 116
+  },
+  {
+    "name": "PrtScr",
+    "code": 120
+  },
+  {
+    "name": "Pause",
+    "code": 121
+  },
+  {
+    "name": "Ctrl",
+    "code": 113
+  },
+  {
+    "name": "Alt",
+    "code": 57
+  },
+  {
+    "name": "Shift",
+    "code": 59
+  },
+  {
+    "name": "Win",
+    "code": 117
+  },
+  {
+    "name": "Up",
+    "code": 19
+  },
+  {
+    "name": "Down",
+    "code": 20
+  },
+  {
+    "name": "Left",
+    "code": 21
+  },
+  {
+    "name": "Right",
+    "code": 22
+  },
+  {
+    "name": "~  `",
+    "code": 68
+  },
+  {
+    "name": "{ [",
+    "code": 71
+  },
+  {
+    "name": "} ]",
+    "code": 72
+  },
+  {
+    "name": "| \\",
+    "code": 73
+  },
+  {
+    "name": ": ;",
+    "code": 74
+  },
+  {
+    "name": "“ '",
+    "code": 75
+  },
+  {
+    "name": "? /",
+    "code": 76
+  },
+  {
+    "name": "< ,",
+    "code": 55
+  },
+  {
+    "name": "> .",
+    "code": 56
+  },
+  {
+    "name": "= +",
+    "code": 70
+  },
+  {
+    "name": "- _",
+    "code": 69
+  },
+  {
+    "name": "Caps Lock",
+    "code": 115
+  },
+  {
+    "name": "Right Shift",
+    "code": 60
+  },
+  {
+    "name": "/",
+    "code": 154
+  },
+  {
+    "name": "*",
+    "code": 155
+  },
+  {
+    "name": "-",
+    "code": 156
+  },
+  {
+    "name": "+",
+    "code": 157
+  },
+  {
+    "name": "Num0",
+    "code": 144
+  },
+  {
+    "name": "Num1",
+    "code": 145
+  },
+  {
+    "name": "Num2",
+    "code": 146
+  },
+  {
+    "name": "Num3",
+    "code": 147
+  },
+  {
+    "name": "Num4",
+    "code": 148
+  },
+  {
+    "name": "Num5",
+    "code": 149
+  },
+  {
+    "name": "Num6",
+    "code": 150
+  },
+  {
+    "name": "Num7",
+    "code": 151
+  },
+  {
+    "name": "Num8",
+    "code": 152
+  },
+  {
+    "name": "Num9",
+    "code": 153
+  }
+]

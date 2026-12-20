@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/topLayout" android:background="@color/brand6_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp" android:paddingVertical="12.0dp">
+        <com.facebook.shimmer.ShimmerFrameLayout android:id="@id/header" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.remote.widget.view.RoundCornerFrameLayout android:background="@color/black_alpha_10" android:layout_width="78.0dp" android:layout_height="20.0dp" app:cornerRadius="4.0dp" />
+        </com.facebook.shimmer.ShimmerFrameLayout>
+    </FrameLayout>
+    <com.remote.widget.view.ShimmerLayout android:id="@id/itemLayout" android:layout_width="match_parent" android:layout_height="match_parent" app:item_count="12" app:layout_item="@layout/item_shimmer_list" />
+</LinearLayout>

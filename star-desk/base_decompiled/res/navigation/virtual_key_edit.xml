@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_virtual_key_edit" app:startDestination="@id/emptyFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.remote.provider.BaseFragment" android:id="@id/emptyFragment">
+        <action android:id="@id/action_vk_edit_add" app:destination="@id/vkAddFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" app:popUpTo="@id/emptyFragment" />
+        <action android:id="@id/action_vkViewControl" app:destination="@id/vkViewControlFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" app:popUpTo="@id/emptyFragment" />
+        <action android:id="@id/action_vkCollectionEdit" app:destination="@id/vkCollectionEditFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" app:popUpTo="@id/emptyFragment" />
+        <action android:id="@id/action_vkMacroEdit" app:destination="@id/vkMacroEditFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" app:popUpTo="@id/emptyFragment" />
+        <action android:id="@id/action_vkWheelEdit" app:destination="@id/vkWheelEditFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" app:popUpTo="@id/emptyFragment" />
+    </fragment>
+    <action android:id="@id/action_to_empty" app:destination="@id/emptyFragment" app:popUpTo="@id/nav_virtual_key_edit" />
+    <fragment android:label="VKAddFragment" android:name="com.remote.virtual_key.ui.fragment.VKAddFragment" android:id="@id/vkAddFragment">
+        <action android:id="@id/action_vk_add_to_pick" app:destination="@id/vkPickFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+        <action android:id="@id/action_vk_add_macro" app:destination="@id/vkMacroEditFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+        <action android:id="@id/action_vk_add_letter_wheel" app:destination="@id/vkWheelEditFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+    </fragment>
+    <fragment android:label="VKViewControlFragment" android:name="com.remote.virtual_key.ui.fragment.VKViewControlFragment" android:id="@id/vkViewControlFragment" />
+    <fragment android:label="VKPickFragment" android:name="com.remote.virtual_key.ui.fragment.VKPickFragment" android:id="@id/vkPickFragment">
+        <action android:id="@id/action_vk_pick_to_collection_edit" app:destination="@id/vkCollectionEditFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+    </fragment>
+    <fragment android:label="vkCollectionEditFragment" android:name="com.remote.virtual_key.ui.fragment.VKCollectionEditFragment" android:id="@id/vkCollectionEditFragment">
+        <action android:id="@id/action_vk_collection_edit_to_pick_fragment" app:destination="@id/vkPickFragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+    </fragment>
+    <fragment android:label="VKMacroEditFragment" android:name="com.remote.virtual_key.ui.fragment.VKMacroEditFragment" android:id="@id/vkMacroEditFragment" />
+    <fragment android:label="vkWheelEditFragment" android:name="com.remote.virtual_key.ui.fragment.VKWheelEditFragment" android:id="@id/vkWheelEditFragment" />
+</navigation>

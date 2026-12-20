@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false" android:paddingVertical="14.0dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <com.remote.widget.view.RoundCornerFrameLayout android:background="@color/black_alpha_10" android:layout_width="165.0dp" android:layout_height="18.0dp" android:layout_marginBottom="8.0dp" app:cornerRadius="4.0dp" />
+            <com.remote.widget.view.RoundCornerFrameLayout android:background="@color/black_alpha_10" android:layout_width="78.0dp" android:layout_height="16.0dp" android:layout_marginBottom="4.0dp" app:cornerRadius="4.0dp" />
+        </LinearLayout>
+        <com.remote.widget.view.RoundCornerFrameLayout android:background="@color/black_alpha_10" android:layout_width="70.0dp" android:layout_height="18.0dp" app:cornerRadius="4.0dp" />
+    </LinearLayout>
+    <View android:background="@color/black_alpha_10" android:layout_width="match_parent" android:layout_height="0.30000007dp" />
+</LinearLayout>

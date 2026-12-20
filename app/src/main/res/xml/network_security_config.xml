@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MikroTik captive portals are served over plain HTTP on private/LAN addresses
+    (e.g. http://10.5.50.1/login, http://192.168.88.1, HotSpot DNS names).
+    Cleartext must stay enabled so the WebView can load and submit those local portals.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

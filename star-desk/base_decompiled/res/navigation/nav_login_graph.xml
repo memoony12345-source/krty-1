@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/login_nav_graph"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="OAuthLoginFragment" android:name="com.remote.account.ui.fragment.OAuthLoginFragment" android:id="@id/oauthLoginFragment">
+        <action android:id="@id/action_oauthLoginFragment_to_emailOtpLoginFragment" app:destination="@id/emailOtpLoginFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment android:label="EmailOtpLoginFragment" android:name="com.remote.account.ui.fragment.EmailOtpLoginFragment" android:id="@id/emailOtpLoginFragment" />
+</navigation>

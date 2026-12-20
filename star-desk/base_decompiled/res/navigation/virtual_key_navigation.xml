@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_virtual_key" app:startDestination="@id/emptyFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.remote.provider.BaseFragment" android:id="@id/emptyFragment" />
+    <action android:id="@id/action_to_empty" app:destination="@id/emptyFragment" app:popUpTo="@id/nav_virtual_key" />
+    <fragment android:label="VKPlanFragment" android:name="com.remote.virtual_key.ui.fragment.VKPlanFragment" android:id="@id/vkPlanFragment">
+        <action android:id="@id/action_vk_plan_edit" app:destination="@id/vkEditFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+        <action android:id="@id/action_vk_plan_guide" app:destination="@id/vkGuideFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+        <action android:id="@id/action_vk_plan_search" app:destination="@id/vkPlanSearchFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment android:label="vkPlanSearchFragment" android:name="com.remote.virtual_key.ui.fragment.VKPlanSearchFragment" android:id="@id/vkPlanSearchFragment">
+        <action android:id="@id/action_vk_plan_edit" app:destination="@id/vkEditFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+        <action android:id="@id/action_vk_plan_guide" app:destination="@id/vkGuideFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment android:label="VKControlFragment" android:name="com.remote.virtual_key.ui.fragment.VKControlFragment" android:id="@id/vkControlFragment">
+        <action android:id="@id/action_vk_control_plan" app:destination="@id/vkPlanFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
+        <action android:id="@id/action_vk_control_edit" app:destination="@id/vkEditFragment" app:enterAnim="@anim/nav_default_pop_enter_anim" app:exitAnim="@anim/nav_default_pop_exit_anim" app:popEnterAnim="@anim/nav_default_pop_enter_anim" app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    </fragment>
+    <fragment android:label="VKEditFragment" android:name="com.remote.virtual_key.ui.fragment.VKEditFragment" android:id="@id/vkEditFragment" />
+    <fragment android:label="VKGuideFragment" android:name="com.remote.virtual_key.ui.fragment.VKGuideFragment" android:id="@id/vkGuideFragment">
+        <action android:id="@id/action_vk_guide_edit" app:destination="@id/vkEditFragment" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" app:popUpTo="@id/vkPlanFragment" />
+    </fragment>
+</navigation>

@@ -45,6 +45,39 @@ sealed interface SilentLoginState {
     data class Error(val code: String, val message: String) : SilentLoginState
 }
 
+sealed interface WalletAutoState {
+    data object Idle : WalletAutoState
+    data class Running(
+        val networkName: String = "",
+        val cardId: String = "",
+        val maskedCardCode: String = "",
+        val attemptNumber: Int = 1,
+        val eligibleCount: Int = 0,
+        val phaseText: String = ""
+    ) : WalletAutoState
+    data class Success(
+        val networkName: String = "",
+        val maskedCardCode: String = "",
+        val balanceText: String = "",
+        val timeLeftText: String = ""
+    ) : WalletAutoState
+    data class AlreadyAuthenticated(
+        val networkName: String = "",
+        val balanceText: String = "",
+        val timeLeftText: String = ""
+    ) : WalletAutoState
+    data class Exhausted(
+        val networkName: String = "",
+        val triedCount: Int = 0,
+        val message: String = ""
+    ) : WalletAutoState
+    data class Error(
+        val networkName: String = "",
+        val message: String = ""
+    ) : WalletAutoState
+    data object Stopped : WalletAutoState
+}
+
 sealed interface AutoFillStatus {
     data object Idle : AutoFillStatus
     data class Pending(val code: String) : AutoFillStatus
@@ -81,6 +114,17 @@ object CardDispatchCoordinator {
 
     private val _isAccessibilityConnected = MutableStateFlow(false)
     val isAccessibilityConnected: StateFlow<Boolean> = _isAccessibilityConnected.asStateFlow()
+
+    private val _walletAutoState = MutableStateFlow<WalletAutoState>(WalletAutoState.Idle)
+    val walletAutoState: StateFlow<WalletAutoState> = _walletAutoState.asStateFlow()
+
+    fun updateWalletAutoState(state: WalletAutoState) {
+        _walletAutoState.value = state
+    }
+
+    fun clearWalletAutoState() {
+        _walletAutoState.value = WalletAutoState.Idle
+    }
 
     @Volatile
     private var lastAutoCopiedCode: String? = null
@@ -319,8 +363,15 @@ object CardDispatchCoordinator {
         autoStartScanner: Boolean = false,
         prefillCode: String? = null,
         autoSubmitOnLock: Boolean = false,
-        forceAutoClick: Boolean = false
+        forceAutoClick: Boolean = false,
+        walletAuto: Boolean = false
     ) {
+        if (walletAuto) {
+            _walletAutoState.value = WalletAutoState.Running(
+                networkName = _detectedNetworkName.value,
+                phaseText = "جاري تجهيز المحفظة..."
+            )
+        }
         val intent = Intent(context, PortalBrowserActivity::class.java).apply {
             addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -330,6 +381,7 @@ object CardDispatchCoordinator {
             putExtra(PortalBrowserActivity.EXTRA_AUTO_START_SCANNER, autoStartScanner)
             putExtra(PortalBrowserActivity.EXTRA_AUTO_SUBMIT_ON_LOCK, autoSubmitOnLock)
             putExtra(PortalBrowserActivity.EXTRA_FORCE_AUTO_CLICK, forceAutoClick)
+            putExtra(PortalBrowserActivity.EXTRA_WALLET_AUTO, walletAuto)
             putExtra(PortalBrowserActivity.EXTRA_NETWORK_NAME, _detectedNetworkName.value)
             if (!prefillCode.isNullOrBlank()) {
                 putExtra(PortalBrowserActivity.EXTRA_PREFILL_CODE, prefillCode)
@@ -338,6 +390,12 @@ object CardDispatchCoordinator {
         runCatching {
             context.startActivity(intent)
         }.onFailure {
+            if (walletAuto) {
+                _walletAutoState.value = WalletAutoState.Error(
+                    networkName = _detectedNetworkName.value,
+                    message = "تعذر فتح صفحة البوابة — يمكنك فتحها يدوياً من إعدادات الواي فاي"
+                )
+            }
             openWifiSettings(context)
         }
     }

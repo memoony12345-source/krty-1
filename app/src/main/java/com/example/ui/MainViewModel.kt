@@ -10,11 +10,15 @@ import com.example.KartiApplication
 import com.example.data.local.CardScanEntity
 import com.example.data.local.KartiSettings
 import com.example.data.local.LastCardByProviderStore
+import com.example.data.local.WalletAddOutcome
+import com.example.data.local.WalletCard
+import com.example.data.local.WalletNetworkBalance
 import com.example.service.AutoFillStatus
 import com.example.service.CardDispatchCoordinator
 import com.example.service.OverlayBubbleService
 import com.example.service.PortalNetworkMonitor
 import com.example.service.ScannerOverlayService
+import com.example.service.WalletAutoState
 import com.example.utils.AccessPointCandidate
 import com.example.utils.PermissionHelper
 import com.example.utils.PermissionStatus
@@ -37,7 +41,10 @@ data class MainUiState(
     val pendingCode: String? = null,
     val autoFillStatus: AutoFillStatus = AutoFillStatus.Idle,
     val detectedNetwork: String = "",
-    val hasAttemptedOverlayGrant: Boolean = false
+    val hasAttemptedOverlayGrant: Boolean = false,
+    val walletCards: List<WalletCard> = emptyList(),
+    val walletNetworkBalances: List<WalletNetworkBalance> = emptyList(),
+    val walletAutoState: WalletAutoState = WalletAutoState.Idle
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -60,7 +67,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         CardDispatchCoordinator.pendingCardCode,
         CardDispatchCoordinator.autoFillStatus,
         CardDispatchCoordinator.detectedNetworkName,
-        _hasAttemptedOverlayGrant
+        _hasAttemptedOverlayGrant,
+        app.walletStore.cards,
+        app.walletStore.networkBalances,
+        CardDispatchCoordinator.walletAutoState
     ) { values ->
         val settings = values[0] as KartiSettings
         @Suppress("UNCHECKED_CAST")
@@ -71,6 +81,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val fillStatus = values[5] as AutoFillStatus
         val network = values[6] as String
         val attemptedOverlay = values[7] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val walletCards = values[8] as List<WalletCard>
+        @Suppress("UNCHECKED_CAST")
+        val walletBalances = values[9] as List<WalletNetworkBalance>
+        val walletState = values[10] as WalletAutoState
 
         MainUiState(
             settings = settings,
@@ -80,7 +95,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             pendingCode = pending,
             autoFillStatus = fillStatus,
             detectedNetwork = network.ifBlank { settings.lastNetworkName },
-            hasAttemptedOverlayGrant = attemptedOverlay
+            hasAttemptedOverlayGrant = attemptedOverlay,
+            walletCards = walletCards,
+            walletNetworkBalances = walletBalances,
+            walletAutoState = walletState
         )
     }.stateIn(
         scope = viewModelScope,
@@ -189,6 +207,37 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             context = app,
             autoStartScanner = true
         )
+    }
+
+    fun openCaptivePortalWithWallet() {
+        CardDispatchCoordinator.openInAppPortal(
+            context = app,
+            autoStartScanner = false,
+            walletAuto = true
+        )
+    }
+
+    fun addWalletCards(rawInput: String, label: String = ""): WalletAddOutcome =
+        app.walletStore.addCardsFromInput(rawInput, label)
+
+    fun removeWalletCard(cardId: String) {
+        app.walletStore.removeCard(cardId)
+    }
+
+    fun clearWalletCards() {
+        app.walletStore.clearCards()
+    }
+
+    fun resetWalletCardStatus(cardId: String) {
+        app.walletStore.resetCardStatus(cardId)
+    }
+
+    fun resetAllWalletCardStatuses() {
+        app.walletStore.resetAllStatuses()
+    }
+
+    fun clearWalletAutoState() {
+        CardDispatchCoordinator.clearWalletAutoState()
     }
 
     fun clearPendingDispatch() {

@@ -1,0 +1,119 @@
+{
+    "keyRowList": [
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 120,
+                    "displayName": "Prtsc",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 116,
+                    "displayName": "Scroll",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 121,
+                    "displayName": "Pause",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 0.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 124,
+                    "displayName": "Ins",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 122,
+                    "displayName": "Home",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 92,
+                    "displayName": "PgUp",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 112,
+                    "displayName": "Delete",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 123,
+                    "displayName": "End",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 93,
+                    "displayName": "PgDn",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 19,
+                    "displayName": "↑",
+                    "startMargin": 9.333333333,
+                    "endMargin": 9.333333333,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        },
+        {
+            "keyItemList": [
+                {
+                    "keyCode": 21,
+                    "displayName": "←",
+                    "startMargin": 0.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 20,
+                    "displayName": "↓",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                },
+                {
+                    "keyCode": 22,
+                    "displayName": "→",
+                    "startMargin": 1.0,
+                    "width": 1.0
+                }
+            ],
+            "topMargin": 1.0,
+            "height": 1.0
+        }
+    ],
+    "standardParam": {
+        "standardKeyWidth": 50.0,
+        "standardKeyHeight": 30.0,
+        "standardStartMargin": 6.0,
+        "standardTopMargin": 6.0
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="4.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_start_minus" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/bg_item_vk_edit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="20.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="1.0dp">
+        <TextView android:textSize="10.0sp" android:textColor="@color/white_alpha_88" android:id="@id/none_use_id" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ms" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <androidx.appcompat.widget.AppCompatEditText android:textSize="10.0sp" android:textColor="@color/white_alpha_88" android:gravity="right" android:id="@id/delayEt" android:background="@null" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="18.0dp" android:text="200" android:inputType="number" android:imeOptions="actionDone|flagNoExtractUi" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/none_use_id" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:textSize="10.0sp" android:textColor="@color/white_alpha_88" android:gravity="right" android:id="@id/delayTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="200" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/none_use_id" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_end_arrow" />
+</LinearLayout>

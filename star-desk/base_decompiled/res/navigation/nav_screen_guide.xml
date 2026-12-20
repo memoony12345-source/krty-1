@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_screen_guide" app:startDestination="@id/emptyFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:name="com.remote.provider.BaseFragment" android:id="@id/emptyFragment" />
+    <action android:id="@id/action_to_empty" app:destination="@id/emptyFragment" app:popUpTo="@id/nav_screen_guide" />
+    <fragment android:label="ChangeScreenGuideFragment" android:name="com.remote.app.ui.fragment.screen.guide.ChangeScreenGuideFragment" android:id="@id/change_screen_guide_fragment" />
+    <fragment android:label="FloatWindowEnterGuideFragment" android:name="com.remote.app.ui.fragment.screen.guide.FloatWindowEnterGuideFragment" android:id="@id/float_window_enter_guide_fragment" />
+    <fragment android:label="AdrControlledGuideFragment" android:name="com.remote.app.ui.fragment.screen.guide.AdrControlledGuideFragment" android:id="@id/adr_controlled_guide_fragment" />
+    <include app:graph="@navigation/nav_screen_gesture_guide" />
+</navigation>

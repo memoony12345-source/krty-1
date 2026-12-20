@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/nav_screen_gesture_guide" app:startDestination="@id/gesture_guide_first_fragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="GestureGuideFirstFragment" android:name="com.remote.app.ui.fragment.screen.guide.GestureGuideFirstFragment" android:id="@id/gesture_guide_first_fragment">
+        <action android:id="@id/action_gesture_guide_second_fragment" app:destination="@id/gesture_guide_second_fragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+    </fragment>
+    <fragment android:label="GestureGuideSecondFragment" android:name="com.remote.app.ui.fragment.screen.guide.GestureGuideSecondFragment" android:id="@id/gesture_guide_second_fragment">
+        <action android:id="@id/action_gesture_guide_third_fragment" app:destination="@id/gesture_guide_third_fragment" app:enterAnim="@anim/move_in_right" app:exitAnim="@anim/move_out_left" app:popEnterAnim="@anim/move_in_left" app:popExitAnim="@anim/move_out_right" />
+    </fragment>
+    <fragment android:label="GestureGuideThirdFragment" android:name="com.remote.app.ui.fragment.screen.guide.GestureGuideThirdFragment" android:id="@id/gesture_guide_third_fragment" />
+</navigation>

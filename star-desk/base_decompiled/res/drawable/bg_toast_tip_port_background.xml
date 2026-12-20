@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="32.0dp" android:width="144.0dp" android:viewportWidth="144.0" android:viewportHeight="32.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$bg_toast_tip_port_background__0" android:pathData="M0,8C0,3.58 3.58,0 8,0L136,0C140.42,0 144,3.58 144,8V24C144,28.42 140.42,32 136,32L8,32C3.58,32 0,28.42 0,24L0,8Z" />
+</vector>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/microphone_enable">
+        <clip android:gravity="right" android:drawable="@drawable/ic_toolbar_microphone_enable" android:clipOrientation="horizontal" />
+    </item>
+    <item android:id="@id/clip_microphone_enable_full">
+        <clip android:gravity="bottom" android:drawable="@drawable/ic_toolbar_microphone_enable_fill" android:clipOrientation="vertical" />
+    </item>
+    <item android:id="@id/clip_microphone_disable">
+        <clip android:gravity="left" android:drawable="@drawable/ic_toolbar_microphone_disable" android:clipOrientation="horizontal" />
+    </item>
+</layer-list>
