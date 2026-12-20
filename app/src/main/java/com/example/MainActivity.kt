@@ -454,8 +454,8 @@ fun KartiAppRoot(
                 NavHost(
                     navController = navController,
                     startDestination = ROUTE_HOME,
-                    enterTransition = { fadeIn(tween(300)) },
-                    exitTransition = { fadeOut(tween(300)) },
+                    enterTransition = { fadeIn(tween(90)) },
+                    exitTransition = { fadeOut(tween(90)) },
                     modifier = Modifier.weight(1f)
                 ) {
                     composable(ROUTE_HOME) {
