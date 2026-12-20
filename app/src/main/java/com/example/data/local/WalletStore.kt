@@ -131,7 +131,7 @@ class WalletStore(context: Context) {
     ): WalletAddOutcome {
         val tokens = rawInput
             .split(Regex("[\\n\\r,;،]+"))
-            .map(::WalletTrialPolicy.cleanCardCode)
+            .map(WalletTrialPolicy::cleanCardCode)
             .filter { it.isNotEmpty() }
         if (tokens.isEmpty()) {
             return WalletAddOutcome(rejectedBlank = true)
