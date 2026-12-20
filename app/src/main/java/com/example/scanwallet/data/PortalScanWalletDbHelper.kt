@@ -205,7 +205,7 @@ class PortalScanWalletDbHelper(context: Context) :
                 SET status = ?, remaining_time = ?, balance = ?, last_checked_at = ?, check_count = check_count + 1, details = ?
                 WHERE id = ?
                 """.trimIndent(),
-                arrayOf(status.label, remainingTime, balance, now, details, cardId)
+                arrayOf<Any>(status.label, remainingTime, balance, now, details, cardId)
             )
             val historyValues = ContentValues().apply {
                 put("card_id", cardId)

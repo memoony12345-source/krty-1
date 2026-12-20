@@ -79,8 +79,8 @@ import com.example.ui.theme.DeepNavySurface
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GlassBorder
 import com.example.ui.theme.MidnightBg
-import com.example.ui.theme.RoseAlert
-import com.example.ui.theme.SkyAccent
+import com.example.ui.theme.CoralError
+import com.example.ui.theme.CyanSecondary
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import java.text.SimpleDateFormat
@@ -144,7 +144,7 @@ fun PortalScanWalletScreen(
             }
             Row {
                 IconButton(onClick = { showHistoryDialog = true }) {
-                    Icon(Icons.Default.History, contentDescription = "سجل الفحص", tint = SkyAccent)
+                    Icon(Icons.Default.History, contentDescription = "سجل الفحص", tint = CyanSecondary)
                 }
                 IconButton(onClick = { showBackupDialog = true }) {
                     Icon(Icons.Default.UploadFile, contentDescription = "نسخ احتياطي", tint = EmeraldPrimary)
@@ -174,8 +174,8 @@ fun PortalScanWalletScreen(
                 WalletStat("الإجمالي", stats.total, TextPrimary)
                 WalletStat("شغال", stats.working, EmeraldPrimary)
                 WalletStat("منتهي", stats.expired, AmberWarning)
-                WalletStat("جديد", stats.newCount, SkyAccent)
-                WalletStat("خطأ", stats.errorCount, RoseAlert)
+                WalletStat("جديد", stats.newCount, CyanSecondary)
+                WalletStat("خطأ", stats.errorCount, CoralError)
             }
         }
 
@@ -208,7 +208,7 @@ fun PortalScanWalletScreen(
                 onClick = { showGeneratorDialog = true },
                 modifier = Modifier.weight(1f)
             ) {
-                Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = SkyAccent)
+                Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = CyanSecondary)
                 Spacer(Modifier.width(4.dp))
                 Text("توليد كروت مشابهة (للاختبار)", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -223,7 +223,7 @@ fun PortalScanWalletScreen(
         ) {
             Button(
                 onClick = { showAddDialog = true },
-                colors = ButtonDefaults.buttonColors(containerColor = SkyAccent),
+                colors = ButtonDefaults.buttonColors(containerColor = CyanSecondary),
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
@@ -245,7 +245,7 @@ fun PortalScanWalletScreen(
             }
 
             IconButton(onClick = { showDeleteAllConfirm = true }) {
-                Icon(Icons.Default.Delete, contentDescription = "حذف الكل", tint = RoseAlert)
+                Icon(Icons.Default.Delete, contentDescription = "حذف الكل", tint = CoralError)
             }
         }
 
@@ -395,7 +395,7 @@ fun PortalScanWalletScreen(
                     refreshTick++
                     showDeleteAllConfirm = false
                 }) {
-                    Text("حذف الكل", color = RoseAlert)
+                    Text("حذف الكل", color = CoralError)
                 }
             },
             dismissButton = {
@@ -424,9 +424,9 @@ private fun ScanCardRow(
     val statusColor = when (card.status) {
         ScanCardStatus.WORKING -> EmeraldPrimary
         ScanCardStatus.ALMOST_EMPTY -> AmberWarning
-        ScanCardStatus.EXPIRED -> RoseAlert
-        ScanCardStatus.ERROR -> RoseAlert
-        ScanCardStatus.NEW -> SkyAccent
+        ScanCardStatus.EXPIRED -> CoralError
+        ScanCardStatus.ERROR -> CoralError
+        ScanCardStatus.NEW -> CyanSecondary
         ScanCardStatus.UNCLEAR -> TextSecondary
     }
     Surface(
@@ -492,10 +492,10 @@ private fun ScanCardRow(
             }
             Row {
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "تعديل", tint = SkyAccent)
+                    Icon(Icons.Default.Edit, contentDescription = "تعديل", tint = CyanSecondary)
                 }
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "حذف", tint = RoseAlert)
+                    Icon(Icons.Default.Delete, contentDescription = "حذف", tint = CoralError)
                 }
             }
         }
@@ -654,7 +654,7 @@ private fun ScanHistoryDialog(
         },
         confirmButton = {
             if (history.isNotEmpty()) {
-                TextButton(onClick = onClear) { Text("مسح السجل", color = RoseAlert) }
+                TextButton(onClick = onClear) { Text("مسح السجل", color = CoralError) }
             }
         },
         dismissButton = {

@@ -44,7 +44,7 @@ import com.example.ui.theme.DeepNavySurface
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GlassBorder
 import com.example.ui.theme.MidnightBg
-import com.example.ui.theme.RoseAlert
+import com.example.ui.theme.CoralError
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import java.security.SecureRandom
@@ -125,7 +125,7 @@ fun SimilarCardGeneratorDialog(
                 if (errorMessage != null) {
                     Text(
                         text = errorMessage!!,
-                        color = RoseAlert,
+                        color = CoralError,
                         fontSize = 13.sp
                     )
                 }

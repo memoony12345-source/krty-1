@@ -77,8 +77,8 @@ import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GlassBorder
 import com.example.ui.theme.KartiTheme
 import com.example.ui.theme.MidnightBg
-import com.example.ui.theme.RoseAlert
-import com.example.ui.theme.SkyAccent
+import com.example.ui.theme.CoralError
+import com.example.ui.theme.CyanSecondary
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 import com.example.utils.WifiPortalHelper
@@ -193,7 +193,7 @@ class PortalScanBrowserActivity : ComponentActivity() {
                                     isStopped = true
                                     isPaused = false
                                 }) {
-                                    Text("نعم، إيقاف", color = RoseAlert)
+                                    Text("نعم، إيقاف", color = CoralError)
                                 }
                             },
                             dismissButton = {
@@ -216,7 +216,7 @@ class PortalScanBrowserActivity : ComponentActivity() {
                                     isStopped = true
                                     finish()
                                 }) {
-                                    Text("خروج", color = RoseAlert)
+                                    Text("خروج", color = CoralError)
                                 }
                             },
                             dismissButton = {
@@ -725,8 +725,8 @@ private fun PortalScanBrowserScreen(
         ) {
             StatBadge("شغال", workingCount, EmeraldPrimary)
             StatBadge("منتهي", expiredCount, AmberWarning)
-            StatBadge("خطأ", errorCount, RoseAlert)
-            StatBadge("باقي", remaining, SkyAccent)
+            StatBadge("خطأ", errorCount, CoralError)
+            StatBadge("باقي", remaining, CyanSecondary)
         }
 
         Spacer(Modifier.height(6.dp))
@@ -742,7 +742,7 @@ private fun PortalScanBrowserScreen(
             Spacer(Modifier.height(4.dp))
             Text(
                 text = networkErrorBanner,
-                color = RoseAlert,
+                color = CoralError,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -819,8 +819,8 @@ private fun PortalScanBrowserScreen(
                 val color = when (item.status) {
                     ScanCardStatus.WORKING -> EmeraldPrimary
                     ScanCardStatus.ALMOST_EMPTY -> AmberWarning
-                    ScanCardStatus.EXPIRED -> RoseAlert
-                    ScanCardStatus.ERROR -> RoseAlert
+                    ScanCardStatus.EXPIRED -> CoralError
+                    ScanCardStatus.ERROR -> CoralError
                     else -> TextSecondary
                 }
                 Text(
@@ -844,7 +844,7 @@ private fun PortalScanBrowserScreen(
             Button(
                 onClick = onTogglePause,
                 enabled = !isFinished,
-                colors = ButtonDefaults.buttonColors(containerColor = SkyAccent),
+                colors = ButtonDefaults.buttonColors(containerColor = CyanSecondary),
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause, contentDescription = null)
@@ -857,9 +857,9 @@ private fun PortalScanBrowserScreen(
                 enabled = !isFinished,
                 modifier = Modifier.weight(1f)
             ) {
-                Icon(Icons.Default.Stop, contentDescription = null, tint = RoseAlert)
+                Icon(Icons.Default.Stop, contentDescription = null, tint = CoralError)
                 Spacer(Modifier.width(4.dp))
-                Text("إيقاف", color = RoseAlert)
+                Text("إيقاف", color = CoralError)
             }
         }
     }
