@@ -1,0 +1,49 @@
+name: Kroot Pro Max Cloud Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'kroot-promax/**'
+      - '.github/workflows/kroot-promax-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Kroot Pro Max APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Kroot Pro Max Debug APK
+        working-directory: kroot-promax
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug \
+            -Dorg.gradle.jvmargs=-Xmx4g \
+            -Dorg.gradle.parallel=true \
+            -Dorg.gradle.workers.max=4 \
+            -Dorg.gradle.vfs.watch=false \
+            --stacktrace
+
+      - name: Upload Kroot Pro Max APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kroot-promax-debug-apk
+          path: kroot-promax/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
