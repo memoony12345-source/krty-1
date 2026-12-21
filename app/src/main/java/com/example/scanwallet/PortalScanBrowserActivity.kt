@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -345,9 +345,9 @@ class PortalScanBrowserActivity : ComponentActivity() {
                     continue
                 }
 
-                // 3. Poll every 750ms up to 20s
+                // 3. Poll every 400ms up to user-configured timeout
                 statusBanner = "جاري فحص ${card.code}..."
-                val outcome = pollCardOutcome(card.code, timeoutMs = 20_000L)
+                val outcome = pollCardOutcome(card.code, timeoutMs = prefs.cardTimeoutMs)
                 recordAndLog(
                     card = card,
                     status = outcome.status,
@@ -433,7 +433,7 @@ class PortalScanBrowserActivity : ComponentActivity() {
     private suspend fun pollCardOutcome(cardCode: String, timeoutMs: Long): PollOutcome {
         val start = System.currentTimeMillis()
         while (System.currentTimeMillis() - start < timeoutMs && !isStopped) {
-            delay(750L)
+            delay(400L)
             val rawJson = evalJsOnWebView(buildInspectPageJs()) ?: continue
             val cleanJson = unescapeEvaluateJsResult(rawJson) ?: continue
             val obj = runCatching { JSONObject(cleanJson) }.getOrNull() ?: continue
@@ -689,7 +689,7 @@ private fun PortalScanBrowserScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MidnightBg)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(12.dp)
     ) {
         // Top Bar

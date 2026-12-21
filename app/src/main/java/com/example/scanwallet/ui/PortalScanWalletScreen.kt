@@ -672,6 +672,7 @@ private fun ScanWalletSettingsDialog(
     var logoutAfterEach by remember { mutableStateOf(prefs.logoutAfterEach) }
     var cardIsPassword by remember { mutableStateOf(prefs.cardIsPassword) }
     var intervalText by remember { mutableStateOf(prefs.scanIntervalMs.toString()) }
+    var timeoutText by remember { mutableStateOf(prefs.cardTimeoutMs.toString()) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -718,7 +719,17 @@ private fun ScanWalletSettingsDialog(
                         intervalText = it.filter { ch -> ch.isDigit() }
                         intervalText.toLongOrNull()?.let { ms -> prefs.scanIntervalMs = ms }
                     },
-                    label = { Text("الفاصل الزمني (مللي ثانية)") },
+                    label = { Text("الفاصل الزمني بين الكروت (مللي ثانية)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = timeoutText,
+                    onValueChange = {
+                        timeoutText = it.filter { ch -> ch.isDigit() }
+                        timeoutText.toLongOrNull()?.let { ms -> prefs.cardTimeoutMs = ms }
+                    },
+                    label = { Text("مهلة انتظار النتيجة لكل كرت (مللي ثانية)") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )

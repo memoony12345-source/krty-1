@@ -19,8 +19,12 @@ class PortalScanPrefs(context: Context) {
         set(value) = prefs.edit().putBoolean(KEY_IGNORE_EXPIRED, value).apply()
 
     var scanIntervalMs: Long
-        get() = prefs.getLong(KEY_SCAN_INTERVAL_MS, 1200L).coerceIn(500L, 10000L)
-        set(value) = prefs.edit().putLong(KEY_SCAN_INTERVAL_MS, value.coerceIn(500L, 10000L)).apply()
+        get() = prefs.getLong(KEY_SCAN_INTERVAL_MS, 500L).coerceIn(100L, 10000L)
+        set(value) = prefs.edit().putLong(KEY_SCAN_INTERVAL_MS, value.coerceIn(100L, 10000L)).apply()
+
+    var cardTimeoutMs: Long
+        get() = prefs.getLong(KEY_CARD_TIMEOUT_MS, 4000L).coerceIn(500L, 20000L)
+        set(value) = prefs.edit().putLong(KEY_CARD_TIMEOUT_MS, value.coerceIn(500L, 20000L)).apply()
 
     var logoutAfterEach: Boolean
         get() = prefs.getBoolean(KEY_LOGOUT_AFTER_EACH, true)
@@ -59,6 +63,7 @@ class PortalScanPrefs(context: Context) {
         const val PREFS_NAME = "portal_scan_new_prefs"
         private const val KEY_IGNORE_EXPIRED = "ignore_expired"
         private const val KEY_SCAN_INTERVAL_MS = "scan_interval_ms"
+        private const val KEY_CARD_TIMEOUT_MS = "card_timeout_ms"
         private const val KEY_LOGOUT_AFTER_EACH = "logout_after_each"
         private const val KEY_CARD_IS_PASSWORD = "card_is_password"
         private const val KEY_LEARNED_USER_FIELD = "learned_username_field"
