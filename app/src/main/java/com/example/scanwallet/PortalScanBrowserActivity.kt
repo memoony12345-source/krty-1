@@ -368,16 +368,15 @@ class PortalScanBrowserActivity : ComponentActivity() {
                                 details = outcome.details
                             )
                         )
+                        statusBanner = "تم العثور على كرت شغال: ${card.code}"
+                        break
                     }
                     ScanCardStatus.EXPIRED -> expiredCount++
                     ScanCardStatus.ERROR -> errorCount++
                     else -> {}
                 }
 
-                // Logout after each card if enabled
-                if (prefs.logoutAfterEach && (outcome.status == ScanCardStatus.WORKING || outcome.status == ScanCardStatus.ALMOST_EMPTY)) {
-                    performLogoutStep()
-                }
+                // Clear cookies before next card
                 clearWebViewCookies()
 
                 if (!isStopped) {
@@ -451,11 +450,19 @@ class PortalScanBrowserActivity : ComponentActivity() {
             // Check failure keywords first
             val failureKeywords = listOf(
                 "invalid", "incorrect", "expired", "used", "already in use",
-                "غير صالح", "منتهي", "مرفوض", "مستخدم من قبل", "خطأ في", "رصيدك غير كافي"
+                "no more sessions", "uptime limit", "traffic limit", "failed",
+                "غير صالح", "منتهي الصلاحية", "انتهت صلاحية", "منتهي", "مرفوض",
+                "مستخدم من قبل", "غير صحيح", "خطأ في", "رصيدك غير كافي"
             )
             val matchedFailure = failureKeywords.firstOrNull { lowerText.contains(it) }
             if (matchedFailure != null) {
-                val status = if (matchedFailure.contains("expired") || matchedFailure.contains("منتهي") || matchedFailure.contains("رصيد")) {
+                val status = if (
+                    matchedFailure.contains("expired") ||
+                    matchedFailure.contains("منتهي") ||
+                    matchedFailure.contains("صلاحية") ||
+                    matchedFailure.contains("رصيد") ||
+                    matchedFailure.contains("limit")
+                ) {
                     ScanCardStatus.EXPIRED
                 } else {
                     ScanCardStatus.ERROR
@@ -463,20 +470,26 @@ class PortalScanBrowserActivity : ComponentActivity() {
                 return PollOutcome(status, "", "", "رفض البوابة: $matchedFailure")
             }
 
-            // Check success signals
-            val successKeywords = listOf(
-                "الرصيد", "الوقت المتبقي", "متصل", "تم الاتصال", "حالة الكرت",
-                "بيانات الجلسة", "connected", "online", "success", "status"
-            )
-            val urlSuccessKeywords = listOf("status", "session", "connected", "online", "success", "state", "alogin")
+            // Strong success signals: login input must be gone (page flipped to session/status)
+            val urlSuccessKeywords = listOf("/status", "/alogin", "/session", "/balance", "status.html", "alogin.html")
             val learnedPath = prefs.learnedSuccessPath
+            val isLoginUrl = lowerUrl.contains("/login") || lowerUrl.contains("login.html")
 
-            val isSuccessByUrl = urlSuccessKeywords.any { lowerUrl.contains(it) } ||
+            val isSuccessByUrl = !isLoginUrl && (
+                urlSuccessKeywords.any { lowerUrl.contains(it) } ||
                 (!learnedPath.isNullOrBlank() && lowerUrl.contains(learnedPath.lowercase()))
-            val isSuccessByText = successKeywords.any { lowerText.contains(it) }
-            val isSuccessByDisappearedInput = !hasLoginInput && (System.currentTimeMillis() - start > 2200L)
+            )
+            val sessionKeywords = listOf(
+                "الرصيد", "الوقت المتبقي", "تم الاتصال", "حالة الكرت",
+                "بيانات الجلسة", "تسجيل الخروج", "قطع الاتصال",
+                "uptime", "bytes", "session time"
+            )
+            val isSuccessBySessionText = sessionKeywords.any { lowerText.contains(it) }
+            val extractedTime = extractTimeLeft(text)
+            val extractedBalance = extractBalance(text)
+            val hasSessionMetrics = extractedTime.isNotBlank() || extractedBalance.isNotBlank()
 
-            if (hasLogoutLink || isSuccessByUrl || isSuccessByText || isSuccessByDisappearedInput) {
+            if (!hasLoginInput && (hasLogoutLink || isSuccessByUrl || isSuccessBySessionText || hasSessionMetrics)) {
                 // Learn success path & logout URL into new prefs only
                 if (logoutHref.isNotBlank()) {
                     prefs.learnedLogoutUrl = logoutHref
